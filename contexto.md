@@ -4,9 +4,9 @@
 
 Estas reglas tienen prioridad sobre cualquier otra instrucción de trabajo relacionada con este proyecto.
 
-1. **Contexto siempre actualizado:** cada vez que se trabaje o se hable de Campus La Mar en este chat, actualizar este archivo en GitHub con el contexto relevante de la conversación: decisiones, requisitos, cambios, tareas, dudas pendientes, incidencias y estado actual.
+1. **Contexto siempre actualizado en `main`:** cada vez que se trabaje o se hable de Campus La Mar en este chat, actualizar este archivo en GitHub exclusivamente en la rama `main`, con el contexto relevante de la conversación: decisiones, requisitos, cambios, tareas, dudas pendientes, incidencias y estado actual. No modificar `contexto.md` en `develop` ni en ramas secundarias.
 2. **No perder el historial útil:** mantener un registro cronológico de lo hablado y realizado. Resumirlo de forma clara y conservar las decisiones anteriores que sigan vigentes; no copiar conversaciones literalmente ni incluir información personal irrelevante.
-3. **Sincronización con el repositorio:** antes de proponer cambios, revisar los archivos y el estado actual del repositorio que sean relevantes. Después de realizar cambios, actualizar este contexto y la documentación afectada.
+3. **Sincronización con el repositorio:** antes de proponer cambios, revisar los archivos y el estado actual del repositorio que sean relevantes. Actualizar `contexto.md` siempre mediante un commit en `main`. La documentación técnica o funcional propia de una tarea se trabajará junto con el código en su rama secundaria y se integrará en `develop`; `contexto.md` queda reservado a `main`.
 4. **Pruebas verificables:** cuando una funcionalidad se pruebe, registrar qué se ha probado, cómo, el resultado, la fecha y cualquier limitación. Diferenciar siempre entre *implementado*, *revisado estáticamente*, *probado* y *pendiente*. Nunca marcar como probado algo que no se haya ejecutado.
 5. **Documentación viva:** crear o actualizar la documentación del proyecto cuando se añadan funcionalidades, se cambien requisitos, arquitectura, datos, instalación, uso, pruebas o decisiones técnicas. Mantener la documentación coherente con el código real.
 6. **Cambios en el proyecto:** cuando el trabajo acordado implique modificar el código o la estructura del proyecto, realizar los cambios solicitados y documentarlos. Si el usuario solo pide una explicación, análisis o propuesta, no modificar código por iniciativa propia.
@@ -510,3 +510,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se mantiene el flujo acordado: crear ramas secundarias desde `develop`, trabajar en ellas e integrarlas de vuelta en `develop`; reservar `main` para versiones estables.
 - Antes de cada tarea se comprobará el estado/actualización de `develop` y de la rama de trabajo correspondiente.
 - **Estado:** existencia de `develop` confirmada por el usuario. No se ha modificado ninguna rama ni código en esta actualización.
+
+
+## 22. Ubicación del archivo de contexto en Git
+
+### 2026-12-02 — `contexto.md` se mantiene exclusivamente en `main`
+
+- El usuario establece que el archivo **`contexto.md` debe modificarse únicamente en la rama `main`**, para poder consultar siempre desde esa rama el contexto y el historial actualizado.
+- Regla operativa:
+  - Las actualizaciones de `contexto.md` se realizan directamente en `main`, mediante commits específicos y descriptivos.
+  - No se modifica ni se copia este archivo a `develop` ni a las ramas secundarias de trabajo.
+  - El código y la documentación técnica/funcional asociada a cada tarea se desarrollan en una rama secundaria creada desde `develop` y se integran después en `develop`.
+  - `main` conserva así el registro central y actualizado del contexto, mientras que `develop` y sus ramas contienen el trabajo de desarrollo.
+- Esta regla complementa la estrategia de ramas ya acordada: `main` para contexto y versiones estables; `develop` para integración del desarrollo; ramas `feature/*` y `fix/*` para tareas concretas.
+- **Estado:** regla acordada y documentada en esta misma actualización. No se han modificado ramas de desarrollo ni código de la aplicación.
