@@ -586,3 +586,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica código, configuración del servidor ni base de datos. No se crea ninguna rama y no se ejecutan pruebas.
 - **Estado:** estructura comunicada del servidor registrada; archivos frontend de GitHub revisados estáticamente; diferencia de rutas y estado Git del servidor pendientes de comprobar.
 - **Siguiente paso:** aclarar la diferencia entre la raíz del servidor y la carpeta `frontend/` versionada antes de crear la estructura del backend o mover archivos.
+
+
+## 28. Aclaración sobre la estructura del frontend en el servidor WEB
+
+### 2026-12-10 — El servidor no contiene una carpeta `frontend/`
+
+- El usuario aclara expresamente que dentro de `/var/www/html/campus-la-mar` no existe una carpeta llamada `frontend/`.
+- La estructura descrita del servidor tiene `components/`, `css/`, `img/`, `js/`, `index.php` y `login.php` directamente en la raíz de `campus-la-mar`.
+- En GitHub (rama `main`), los archivos equivalentes consultados se encuentran bajo `frontend/`.
+- Queda confirmada una diferencia entre la organización versionada en GitHub y la estructura física descrita en el servidor. No se conoce todavía si el servidor tiene una copia desplegada, si el repositorio está clonado allí con otra organización, o si los archivos se copiaron manualmente.
+- **No se debe** crear una carpeta `frontend/`, mover archivos, ejecutar `git pull`, hacer checkout ni cambiar configuración hasta conocer el estado Git y el contenido real de la carpeta del servidor.
+- **Siguiente paso:** obtener desde el terminal remoto la salida de `pwd`, `git status --short --branch` y `ls -la` ejecutados desde `/var/www/html/campus-la-mar`. Esto permitirá confirmar si es un repositorio Git y si hay cambios locales.
+- **Estado:** diferencia de estructura confirmada por el usuario; causa y estado de sincronización pendientes. Sin cambios en servidor, código o BD.
