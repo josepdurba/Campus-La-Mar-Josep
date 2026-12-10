@@ -880,3 +880,18 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - La autenticación se mantendrá separada de la gestión general de usuarios mediante `AuthController.php`.
 - **Estado:** decisión de arquitectura acordada y documentada; todavía no se han creado controladores ni repositorios, ni se ha modificado código en AWS o GitHub aparte de esta documentación.
 - **Siguiente paso:** continuar definiendo el diseño de las responsabilidades y el flujo de las operaciones antes de crear los archivos.
+
+
+## 44. Baja lógica y conservación del historial de usuarios
+
+### 2026-12-10 — Decisión de no eliminar físicamente usuarios
+
+- Se acuerda que las cuentas de usuario no se eliminarán físicamente de la base de datos como operación habitual.
+- La baja de una cuenta será lógica: el registro del usuario se conservará y su estado indicará que está dado de baja/inactivo.
+- Se contempla la posibilidad de reactivar posteriormente una cuenta, sin crear un registro duplicado ni perder su historial.
+- En la capa `UsuarioRepository.php`, la operación inicialmente planteada como `eliminar()` se sustituye por operaciones explícitas como `darDeBaja()` y `reactivar()`.
+- La baja de una cuenta no debe borrar ni alterar automáticamente matrículas, asistencias, comunicaciones u otros registros históricos relacionados.
+- Las cuentas dadas de baja no podrán iniciar sesión. La autorización deberá comprobar el estado de la cuenta en el servidor.
+- Esta decisión es coherente con el requisito funcional previo de poder desactivar/reactivar perfiles y conservar el historial.
+- **Alcance:** se acuerda el comportamiento funcional; todavía no se ha comprobado si los valores actuales de la columna `estado` permiten representar todos los estados necesarios ni se ha modificado el esquema o los datos de MySQL.
+- **Estado:** decisión acordada y documentada; implementación y revisión del catálogo/columna de estados pendientes.
