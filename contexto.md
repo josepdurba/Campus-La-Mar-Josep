@@ -795,3 +795,19 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Esta prueba no implementará autenticación, no enviará credenciales y no realizará consultas ni modificaciones en MySQL.
 - Antes de cerrar el cambio, el archivo JavaScript modificado en AWS deberá copiarse fielmente a su equivalente documental en GitHub, conforme a la regla del apartado 37.
 - **Estado:** prueba fetch pendiente de implementar y ejecutar en el navegador; no se han modificado archivos del servidor durante esta reanudación.
+
+
+## 39. Integración de la prueba fetch y copia documental en GitHub
+
+### 2026-12-10 — Añadida la llamada JavaScript al backend
+
+- El usuario modifica en el servidor WEB el archivo `/var/www/html/campus-la-mar/frontend/js/script.js` desde la terminal SSH, sin utilizar VS Code debido a bloqueos de la aplicación.
+- Se conserva el listener original del formulario de login y se añade al final una llamada `fetch('/api.php')`.
+- La llamada comprueba `response.ok`, convierte la respuesta a JSON, muestra los datos mediante `console.log` y captura errores mediante `console.error`.
+- Se revisa el contenido completo del archivo facilitado por el usuario y se confirma que el bloque original de validación permanece intacto y que el bloque fetch está completo.
+- Se actualiza la copia documental `frontend/js/script.js` en la rama `feature/fetch-api-backend`, respetando exactamente el contenido confirmado del servidor. Antes de actualizar se obtiene el SHA vigente del archivo en esa rama.
+- Commit confirmado: `84430ac13bc435a3b856f1024d7df2b7ab512003`. Tras el commit se vuelve a consultar el archivo y se confirma que GitHub contiene el contenido esperado.
+- En la rama existía previamente el mismo JavaScript con diferencias únicamente de formato; la actualización deja la copia documental igual al contenido del servidor.
+- No se ha modificado el servidor mediante Git ni se ha fusionado la rama con `develop`.
+- **Estado:** llamada fetch implementada en AWS y copia documental actualizada/verificada en GitHub. La prueba funcional desde la consola del navegador está pendiente.
+- **Siguiente paso:** abrir la aplicación en el navegador, acceder a DevTools → Console, recargar la página y comprobar que aparece `Respuesta del backend:` con el JSON esperado. Si aparece un error, registrar el mensaje exacto antes de modificar código.
