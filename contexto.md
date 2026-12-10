@@ -995,3 +995,9 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - La operación se ha realizado en GitHub; no se ha modificado el repositorio local del ordenador ni el servidor AWS. No se ha ejecutado ningún comando Git en AWS.
 - **Pendiente:** cuando el usuario quiera sincronizar su repositorio local, deberá hacer fetch y actualizar su rama `main`; no hacer push desde una copia local antigua sin comprobar antes su estado. Se mantiene la decisión de trabajar habitualmente solo en `main` y dejar la rama feature como histórica.
 - **Límite de revisión:** la comparación de GitHub informó de 4 commits de diferencia, pero no proporcionó estadísticas de archivos en la respuesta; no se atribuyen cambios concretos a esos commits sin revisar su contenido.
+
+### 2026-12-10 — Criterio de contenido para los diarios semanales
+
+- El usuario aclara que los diarios semanales deben recoger únicamente actividad relacionada con el desarrollo y contenido del proyecto: funcionalidades, decisiones técnicas/funcionales, archivos del proyecto, pruebas, incidencias de la aplicación y tareas pendientes.
+- Se excluyen operaciones de gestión del repositorio y flujo Git (ramas, merges, PR, commits, sincronización y SourceTree), salvo que una incidencia Git afecte directamente al estado o entrega de los archivos del proyecto y sea imprescindible dejar constancia.
+- Las operaciones Git se tratarán en la conversación, pero no se incorporarán al diario semanal.
