@@ -524,3 +524,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
   - `main` conserva así el registro central y actualizado del contexto, mientras que `develop` y sus ramas contienen el trabajo de desarrollo.
 - Esta regla complementa la estrategia de ramas ya acordada: `main` para contexto y versiones estables; `develop` para integración del desarrollo; ramas `feature/*` y `fix/*` para tareas concretas.
 - **Estado:** regla acordada y documentada en esta misma actualización. No se han modificado ramas de desarrollo ni código de la aplicación.
+
+
+## 23. Revisión de la planificación semanal
+
+### 2026-12-10 — Consulta del calendario de trabajo
+
+- El usuario pregunta si existe una planificación de lo que se debe realizar cada semana.
+- Se revisa `docs/04-planificacion/planificacion.md` en la rama `main`.
+- Se confirma que existe una planificación de **28 sesiones de 3 horas (84 horas)**, con horizonte provisional hasta junio de 2027.
+- La planificación distribuye el trabajo en: organización y análisis (semanas 1-4), revisión de la BD existente (5-6), entorno y backend (7-9), usuarios y autenticación (10-12), dominio/alumnos/tutores/solicitudes (13-15), gestión académica (16-17), integración y frontend (18-21), pruebas y calidad (22-24), seguridad (25), estabilización (26), documentación (27) y entrega (28).
+- La dedicación orientativa por sesión es de 2 horas de trabajo, 30 minutos de pruebas y 30 minutos de documentación/seguimiento.
+- **Estado de avance:** el documento contiene el plan y un registro inicial de sesiones pendientes. En esta conversación no se ha confirmado qué sesiones se han completado ni el tiempo realmente dedicado; no se marca ninguna sesión como realizada por suposición.
+- **Próximo paso:** determinar qué sesiones o tareas se han completado desde la creación del plan y ajustar el calendario a la fecha actual, manteniendo las 28 sesiones como referencia flexible y sin imponer semanas naturales si no ha habido disponibilidad.
+- No se modifica la planificación semanal en esta actualización; solo se consulta y se registra su estado conocido.
