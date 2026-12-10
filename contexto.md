@@ -946,3 +946,11 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - El usuario ejecuta `php -l` sobre `backend/index.php` y confirma que no hay errores de sintaxis.
 - Se actualizan las copias documentales de `backend/index.php` y esta documentación en GitHub `main`.
 - **Pendiente:** probar mediante HTTP `/api.php?accion=estado` y una acción inexistente; adaptar el `fetch()` de `frontend/js/script.js` para enviar `accion=estado`, ya que actualmente llama a `/api.php` sin parámetro.
+
+### 2026-12-10 — Pruebas HTTP de EstadoController
+
+- Se prueban desde el servidor WEB las dos rutas del enrutador mediante `curl -i`.
+- `/api.php?accion=estado` devuelve HTTP 200 OK, `Content-Type: application/json; charset=utf-8` y el JSON esperado: estado `success` y mensaje `API de Campus La Mar funcionando`.
+- `/api.php?accion=inventada` devuelve HTTP 404 Not Found y el JSON esperado: estado `error` y mensaje `Accion no encontrada`.
+- **Resultado:** controlador integrado y ambas respuestas HTTP verificadas correctamente.
+- **Pendiente:** adaptar el `fetch()` de `frontend/js/script.js` para solicitar `/api.php?accion=estado`; actualmente llama a `/api.php` sin acción, lo que ahora devuelve HTTP 404. No se ha modificado aún el frontend.
