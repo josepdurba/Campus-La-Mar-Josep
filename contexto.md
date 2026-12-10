@@ -676,3 +676,12 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se han ejecutado operaciones de modificación ni se han compartido credenciales.
 - **Estado:** identidad de la sesión, versión MySQL y visibilidad de `campus_la_mar` confirmadas; privilegios concretos y conexión PHP/PDO aún pendientes.
 - **Siguiente paso:** preparar una prueba mínima de PDO desde PHP sin exponer la contraseña, evitando publicar credenciales, crear archivos de prueba dentro del directorio público o modificar datos.
+
+### 2026-12-10 — Cierre de la sesión MySQL
+
+- El usuario confirma que ha salido de la sesión interactiva del cliente MySQL.
+- La prueba de autenticación y las consultas de solo lectura quedan cerradas sin cambios en la BD.
+- Resultado consolidado: desde WEB se autentica `campus_admin`; la cuenta efectiva es `campus_admin@172.31.29.61`; MySQL informa de la versión `8.4.13-0ubuntu0.26.04.2`; `campus_la_mar` aparece entre las bases visibles.
+- No se ha inspeccionado el contenido completo de la BD, ni es necesario para el siguiente paso.
+- **Estado:** conectividad TCP y autenticación MySQL probadas; visibilidad de `campus_la_mar` confirmada. Privilegios concretos sobre tablas y conexión PHP/PDO pendientes.
+- **Siguiente paso:** diseñar y ejecutar una prueba mínima de PDO desde PHP, con credenciales fuera del directorio público y del repositorio. Antes de crear archivos, acordar el procedimiento.
