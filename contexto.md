@@ -908,3 +908,14 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Por tanto, los scripts 02, 03 y 04 no deben considerarse compatibles con `01_creacion.sql` en su estado actual ni ejecutarse en conjunto sin actualizarlos. No se ejecutó ningún SQL ni se consultó/modificó AWS o MySQL durante esta revisión.
 - **Decisión pendiente:** para implementar la baja lógica habrá que ampliar el ENUM de `usuarios.estado` o sustituirlo por un catálogo de estados; también habrá que decidir si se añade `fecha_baja`. No se modifica aún el esquema. La fecha original de creación ya está cubierta por `fecha_creacion`.
 - **Estado:** revisión estática de los cinco scripts completada; coherencia de los scripts auxiliares pendiente de corregir; estructura real de AWS no contrastada en esta sesión.
+
+
+### 2026-12-10 — Criterio de referencia SQL y decisiones futuras para baja lógica
+
+- El usuario establece que, para el trabajo futuro, se ignore el contenido de los scripts SQL `02` a `06`; se tomará exclusivamente `database/01_creacion.sql` como referencia de esquema. No se borran ni modifican los archivos antiguos.
+- Se acuerda que, cuando se trabaje en la gestión de usuarios, se ampliará `usuarios.estado` para incorporar el valor `inactivo`, manteniendo los valores existentes `pendiente`, `activo` y `rechazado`.
+- También se acuerda añadir `fecha_baja`: será `NULL` mientras la cuenta no esté de baja, guardará la fecha de baja al desactivarla y volverá a `NULL` al reactivarla.
+- `fecha_creacion` se conserva como fecha original de creación del registro. No se añade `fecha_alta` por ahora.
+- Se mantiene la distinción funcional: `rechazado` indica una solicitud de registro denegada; `inactivo` indica una cuenta existente dada de baja. Las cuentas inactivas no podrán autenticarse y su historial relacionado se conservará.
+- **Aplazamiento explícito:** no se modifica ahora `database/01_creacion.sql`, no se ejecutan migraciones ni se altera la base de datos de AWS. Los cambios se aplicarán cuando se aborde la gestión de usuarios.
+- **Estado:** decisiones funcionales acordadas y documentadas; implementación pendiente.
