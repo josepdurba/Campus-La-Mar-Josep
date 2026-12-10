@@ -6,7 +6,7 @@ Estas reglas tienen prioridad sobre cualquier otra instrucción de trabajo relac
 
 1. **Contexto siempre actualizado en `main`:** cada vez que se trabaje o se hable de Campus La Mar en este chat, actualizar este archivo en GitHub exclusivamente en la rama `main`, con el contexto relevante de la conversación: decisiones, requisitos, cambios, tareas, dudas pendientes, incidencias y estado actual. No modificar `contexto.md` en `develop` ni en ramas secundarias.
 2. **No perder el historial útil:** mantener un registro cronológico de lo hablado y realizado. Resumirlo de forma clara y conservar las decisiones anteriores que sigan vigentes; no copiar conversaciones literalmente ni incluir información personal irrelevante.
-3. **Sincronización con el repositorio:** antes de proponer cambios, revisar los archivos y el estado actual del repositorio que sean relevantes. Actualizar `contexto.md` siempre mediante un commit en `main`. La documentación técnica o funcional propia de una tarea se trabajará junto con el código en su rama secundaria y se integrará en `develop`; `contexto.md` queda reservado a `main`.
+3. **Sincronización con el repositorio:** antes de proponer cambios, revisar los archivos y el estado actual del repositorio que sean relevantes. Actualizar `contexto.md` siempre mediante un commit en `main`. El trabajo del proyecto se realizará directamente en `main`, tanto para código como para documentación, ya que el desarrollo real se lleva a cabo en el servidor AWS y GitHub funciona como copia documental independiente. No se crearán nuevas ramas para las tareas habituales. `contexto.md` se seguirá actualizando exclusivamente en `main`.
 4. **Pruebas verificables:** cuando una funcionalidad se pruebe, registrar qué se ha probado, cómo, el resultado, la fecha y cualquier limitación. Diferenciar siempre entre *implementado*, *revisado estáticamente*, *probado* y *pendiente*. Nunca marcar como probado algo que no se haya ejecutado.
 5. **Documentación viva:** crear o actualizar la documentación del proyecto cuando se añadan funcionalidades, se cambien requisitos, arquitectura, datos, instalación, uso, pruebas o decisiones técnicas. Mantener la documentación coherente con el código real.
 6. **Cambios en el proyecto:** cuando el trabajo acordado implique modificar el código o la estructura del proyecto, realizar los cambios solicitados y documentarlos. Si el usuario solo pide una explicación, análisis o propuesta, no modificar código por iniciativa propia.
@@ -811,3 +811,26 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se ha modificado el servidor mediante Git ni se ha fusionado la rama con `develop`.
 - **Estado:** llamada fetch implementada en AWS y copia documental actualizada/verificada en GitHub. La prueba funcional desde la consola del navegador está pendiente.
 - **Siguiente paso:** abrir la aplicación en el navegador, acceder a DevTools → Console, recargar la página y comprobar que aparece `Respuesta del backend:` con el JSON esperado. Si aparece un error, registrar el mensaje exacto antes de modificar código.
+
+
+## 40. Simplificación definitiva del flujo Git: trabajar únicamente en main
+
+### 2026-12-10 — Decisión de abandonar develop y las ramas feature para el trabajo habitual
+
+- El usuario decide que, dado que el desarrollo y las pruebas se realizan directamente en el servidor AWS mediante SSH y que AWS no está conectado a Git, utilizará únicamente la rama `main` en GitHub.
+- GitHub se mantiene como repositorio documental/de referencia y como copia del código real del servidor; no despliega ni sincroniza cambios con AWS.
+- A partir de esta decisión, los cambios documentales y de código que se vayan a conservar en GitHub se realizarán directamente en `main`. No se crearán nuevas ramas `feature/*` ni se utilizará `develop` para el flujo habitual.
+- Las ramas existentes `develop` y `feature/fetch-api-backend` se conservan por ahora como histórico; no se borran ni se fusionan íntegramente, porque la comparación mostró que `main` está 54 commits por delante de `develop` y que la rama feature parte de una base antigua.
+- En lugar de fusionar la rama feature completa, se trasladan a `main` únicamente los archivos necesarios y confirmados:
+  - `backend/config/Database.php`
+  - `backend/index.php`
+  - `frontend/js/script.js`, incluyendo la llamada de prueba `fetch('/api.php')`.
+  - `frontend/api.php`, puente público que incluye el punto de entrada privado del backend.
+- Commits confirmados en `main`:
+  - `027398b6e8da6b28f8a7f37e48005bfce13ace99`: creación de `backend/config/Database.php`.
+  - `194a37a788bfede07de64860925be5718c67afbb`: creación de `backend/index.php`.
+  - `2bd88cbebd0a3bae1d0184f48890e702d83e3e77`: actualización de `frontend/js/script.js`.
+  - `cb321cb3ebc6601a67eaa14ee03f252d27b6c01f`: creación de `frontend/api.php`.
+- Los contenidos se han copiado a GitHub como documentación del estado conocido del servidor. No se ha modificado AWS mediante Git ni se ha probado todavía el `fetch()` desde la consola del navegador.
+- **Estado:** decisión de trabajar únicamente en `main` registrada; los cuatro archivos están guardados en GitHub `main`. Las ramas antiguas se mantienen sin cambios. La prueba funcional de JavaScript continúa pendiente.
+- **Flujo futuro:** modificar y probar en AWS por SSH; revisar el contenido final del archivo; actualizar su copia documental directamente en `main`; mantener secretos y credenciales fuera de GitHub.
