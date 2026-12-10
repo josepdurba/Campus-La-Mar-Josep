@@ -954,3 +954,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - `/api.php?accion=inventada` devuelve HTTP 404 Not Found y el JSON esperado: estado `error` y mensaje `Accion no encontrada`.
 - **Resultado:** controlador integrado y ambas respuestas HTTP verificadas correctamente.
 - **Pendiente:** adaptar el `fetch()` de `frontend/js/script.js` para solicitar `/api.php?accion=estado`; actualmente llama a `/api.php` sin acción, lo que ahora devuelve HTTP 404. No se ha modificado aún el frontend.
+
+
+## 45. Integración de JavaScript con la API mediante fetch
+
+### 2026-12-10 — Adaptación y prueba de la petición fetch
+
+- Se actualiza en el servidor WEB `/var/www/html/campus-la-mar/frontend/js/script.js` la petición de `fetch('/api.php')` a `fetch('/api.php?accion=estado')`.
+- El cambio es necesario porque el enrutador de `backend/index.php` ya no responde con un estado genérico cuando no se indica una acción: ahora requiere el parámetro `accion` y devuelve HTTP 404 si falta o no coincide con una acción registrada.
+- La petición utiliza `fetch()` para comunicarse con la API mediante HTTP sin recargar la página. El código comprueba `response.ok`, convierte el cuerpo JSON mediante `response.json()`, muestra el objeto recibido en la consola y captura errores mediante `.catch()`.
+- El usuario confirma que, tras recargar la página con la caché actualizada, la consola del navegador muestra correctamente la respuesta del backend. **Prueba funcional superada:** JavaScript → Apache/`api.php` → `backend/index.php` → `EstadoController::obtenerEstado()` → respuesta JSON.
+- Se consulta la copia de `frontend/js/script.js` en GitHub `main` y se comprueba que contiene la misma llamada `fetch('/api.php?accion=estado')` que el servidor. La copia documental queda actualizada.
+- **Alcance de la prueba:** solo se verifica la acción de estado/salud de la API. No se ha implementado autenticación, envío de credenciales, lectura/escritura de usuarios ni operaciones de negocio; tampoco se ha conectado todavía el enrutador con PDO.
+- **Estado:** petición fetch integrada y comprobada desde el navegador; copia en GitHub verificada. La API sigue siendo una estructura inicial de prueba.
+- **Siguiente paso:** comenzar una primera operación real del backend, definiendo antes el flujo y las responsabilidades entre controlador, repositorio y conexión PDO. Mantener pendientes la validación de métodos HTTP, el tratamiento coherente de errores y las pruebas de las futuras operaciones.
