@@ -566,3 +566,23 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Estado:** ruta del proyecto confirmada por el usuario; separación frontend/backend acordada; estructura física y estado de Git en el servidor pendientes de inspección.
 - **Próximo paso:** cuando se vaya a comenzar la implementación, revisar la estructura existente en esa ruta y el estado del repositorio antes de crear la rama de trabajo o modificar archivos.
 
+
+
+## 27. Inspección de la estructura del proyecto en el servidor WEB
+
+### 2026-12-10 — Estructura comunicada por el usuario y contraste con GitHub
+
+- El usuario inspecciona mediante VS Code Remote SSH la carpeta del proyecto ubicada en `/var/www/html/campus-la-mar`.
+- Según la estructura que comunica, en la raíz de esa carpeta aparecen:
+  - `components/header.php` y `components/footer.php`.
+  - `css/styles.css`.
+  - `img/logo.png`.
+  - `js/script.js`.
+  - `index.php` y `login.php`.
+- Se consultan en GitHub (rama `main`) los archivos `frontend/index.php`, `frontend/login.php`, `frontend/components/header.php`, `frontend/components/footer.php`, `frontend/css/styles.css` y `frontend/js/script.js`. Su contenido coincide con la descripción funcional ya documentada: página principal y formulario de acceso sin autenticación real; JavaScript de validación básica.
+- **Discrepancia de rutas pendiente de aclarar:** en GitHub los archivos están versionados bajo `frontend/`, mientras que la estructura comunicada para `/var/www/html/campus-la-mar` los sitúa directamente en la raíz de la carpeta del proyecto. No se ha comprobado si el servidor contiene una copia desplegada de `frontend/`, si se ha copiado su contenido a la raíz o si existe otra configuración de publicación.
+- No se ha inspeccionado directamente el sistema de archivos del servidor mediante terminal ni se ha consultado su estado Git. La estructura del servidor se registra como información comunicada por el usuario; la de GitHub se ha verificado leyendo los archivos de la rama `main`.
+- No aparece una carpeta `backend/` en los archivos consultados de GitHub. Esto no descarta que exista contenido no versionado en el servidor.
+- No se modifica código, configuración del servidor ni base de datos. No se crea ninguna rama y no se ejecutan pruebas.
+- **Estado:** estructura comunicada del servidor registrada; archivos frontend de GitHub revisados estáticamente; diferencia de rutas y estado Git del servidor pendientes de comprobar.
+- **Siguiente paso:** aclarar la diferencia entre la raíz del servidor y la carpeta `frontend/` versionada antes de crear la estructura del backend o mover archivos.
