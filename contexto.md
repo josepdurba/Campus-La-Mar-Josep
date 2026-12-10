@@ -834,3 +834,21 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Los contenidos se han copiado a GitHub como documentación del estado conocido del servidor. No se ha modificado AWS mediante Git ni se ha probado todavía el `fetch()` desde la consola del navegador.
 - **Estado:** decisión de trabajar únicamente en `main` registrada; los cuatro archivos están guardados en GitHub `main`. Las ramas antiguas se mantienen sin cambios. La prueba funcional de JavaScript continúa pendiente.
 - **Flujo futuro:** modificar y probar en AWS por SSH; revisar el contenido final del archivo; actualizar su copia documental directamente en `main`; mantener secretos y credenciales fuera de GitHub.
+
+## 41. Primer enrutador de la API
+
+### 2026-12-10 — Enrutamiento inicial por parámetro de acción
+
+- Se modifica en AWS WEB el archivo privado `/var/www/campus-la-mar/backend/index.php` para dejar atrás la respuesta JSON fija e introducir un enrutador inicial mediante el parámetro GET `accion`.
+- La acción implementada es `estado`, que responde HTTP 200 con JSON de éxito y el mensaje `API de Campus La Mar funcionando`.
+- Cualquier acción no reconocida responde HTTP 404 con JSON de error y el mensaje `Accion no encontrada`.
+- El parámetro se obtiene con `$_GET['accion'] ?? ''`; por tanto, una petición sin acción también entra en el caso por defecto y devuelve 404.
+- **Pruebas realizadas en el servidor WEB mediante curl:**
+  - `curl -i "http://localhost/api.php?accion=estado"`: HTTP 200 OK, Content-Type JSON y respuesta `{"status":"success","message":"API de Campus La Mar funcionando"}`.
+  - `curl -i "http://localhost/api.php?accion=inventada"`: HTTP 404 Not Found, Content-Type JSON y respuesta `{"status":"error","message":"Accion no encontrada"}`.
+  - El usuario comunica que ambas respuestas se han recibido correctamente.
+- La sintaxis PHP se comprobó con `php -l /var/www/campus-la-mar/backend/index.php`: `No syntax errors detected`.
+- **Estado:** enrutador inicial implementado en AWS y las dos ramas de respuesta probadas. La consulta de usuarios/cursos, los controladores, validación de métodos HTTP, manejo centralizado de errores y conexión de operaciones con PDO siguen pendientes.
+- Se actualiza la copia documental de `backend/index.php` en GitHub `main` para reflejar fielmente el archivo del servidor. GitHub continúa siendo una copia independiente; no existe sincronización automática con AWS.
+- Se mantiene el uso de HTTP sin TLS en el entorno actual. No introducir credenciales reales hasta configurar HTTPS.
+- **Siguiente paso:** diseñar la separación del enrutador y los controladores antes de añadir operaciones que consulten o modifiquen datos.
