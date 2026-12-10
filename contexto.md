@@ -658,3 +658,21 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se han ejecutado consultas de modificación ni cambios en el esquema o los datos.
 - **Estado:** autenticación MySQL desde WEB confirmada por el usuario; conexión PHP/PDO pendiente.
 - **Siguiente paso:** realizar consultas exclusivamente de lectura para identificar la cuenta autenticada y la base de datos accesible; después preparar una prueba PDO segura sin mostrar ni registrar credenciales.
+
+
+## 31. Comprobación de identidad y bases de datos visibles en MySQL
+
+### 2026-12-10 — Consultas de solo lectura con campus_admin
+
+- Desde la sesión MySQL abierta en el servidor WEB, el usuario ejecuta:
+  - `SELECT CURRENT_USER(), VERSION();`
+  - `SHOW DATABASES;`
+- Resultado comunicado:
+  - Usuario efectivo: `campus_admin@172.31.29.61`.
+  - Versión del servidor MySQL: `8.4.13-0ubuntu0.26.04.2`.
+  - Bases de datos visibles: `campus_la_mar`, `information_schema` y `performance_schema`.
+- Se confirma que la cuenta autenticada corresponde al origen privado del servidor WEB y que `campus_la_mar` aparece entre las bases de datos visibles para esa cuenta.
+- **Precisión:** que la base de datos aparezca en `SHOW DATABASES` no demuestra por sí solo todos los privilegios de lectura/escritura sobre sus tablas. No se han consultado tablas ni datos y el usuario indica que no desea mostrar el contenido completo de la BD; no es necesario para esta fase.
+- No se han ejecutado operaciones de modificación ni se han compartido credenciales.
+- **Estado:** identidad de la sesión, versión MySQL y visibilidad de `campus_la_mar` confirmadas; privilegios concretos y conexión PHP/PDO aún pendientes.
+- **Siguiente paso:** preparar una prueba mínima de PDO desde PHP sin exponer la contraseña, evitando publicar credenciales, crear archivos de prueba dentro del directorio público o modificar datos.
