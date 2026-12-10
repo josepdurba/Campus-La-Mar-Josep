@@ -928,3 +928,12 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Queda pendiente aclarar si el usuario quiere crear un `EstadoController.php` para extraer la respuesta de estado/salud de la API del enrutador, o si se refería a otro controlador. No se crea ni modifica código hasta aclararlo.
 - Se mantienen aplazados los cambios de esquema de usuarios acordados en esta sesión: añadir `inactivo` a `usuarios.estado` y añadir `fecha_baja`; no se toca SQL ni MySQL.
 - **Estado:** revisión del repositorio completada; objetivo exacto del siguiente controlador pendiente de confirmar.
+
+### 2026-12-10 — Creación inicial de EstadoController
+
+- Se crea en el servidor WEB `/var/www/campus-la-mar/backend/controllers/EstadoController.php`.
+- La clase `EstadoController` incorpora el método `obtenerEstado()`, que devuelve un array asociativo con el estado y mensaje de la API. El controlador no genera la respuesta HTTP ni ejecuta consultas SQL.
+- El usuario ejecuta `php -l` sobre el archivo y confirma que no hay errores de sintaxis.
+- Se crea la copia documental equivalente en GitHub `main`: `backend/controllers/EstadoController.php`.
+- **Pendiente:** modificar `backend/index.php` para cargar y utilizar el controlador; después probar por HTTP la acción `accion=estado` y una acción desconocida.
+- **Estado:** controlador creado y sintaxis comprobada; integración y prueba HTTP pendientes.
