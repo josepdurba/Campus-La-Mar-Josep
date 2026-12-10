@@ -864,3 +864,19 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - La contraseña válida no debe permitir el acceso a una cuenta cuyo estado no sea `activo`. En particular, las cuentas pendientes de aprobación deben continuar bloqueadas hasta que Secretaría las apruebe.
 - **Estado:** pendiente de diseño e implementación. No se han generado contraseñas, actualizado hashes ni probado autenticación.
 - **Prioridad temporal:** posponer hasta que estén preparados el enrutamiento y los controladores básicos del backend.
+
+
+## 43. Convención de nombres para la capa de acceso a datos
+
+### 2026-12-10 — Decisión de utilizar UsuarioRepository
+
+- Se confirma la separación de responsabilidades propuesta para el backend:
+  - `AuthController.php`: coordinará los procesos de autenticación, inicio y cierre de sesión y comprobaciones de acceso.
+  - `UsuarioController.php`: coordinará las operaciones de gestión y consulta de usuarios.
+  - `UsuarioRepository.php`: encapsulará las consultas SQL relacionadas con usuarios y utilizará PDO para acceder a MySQL.
+  - `Database.php`: seguirá proporcionando la conexión PDO reutilizable.
+- Se descarta el nombre `UsuarioModel.php` para esta capa. El nombre elegido es `UsuarioRepository.php`, porque el usuario está más familiarizado con el patrón Repository.
+- Responsabilidad acordada: el controlador coordina la operación y aplica/organiza la lógica correspondiente; el repositorio se ocupa del acceso a datos y de las consultas SQL. El controlador no ejecutará directamente las consultas SQL.
+- La autenticación se mantendrá separada de la gestión general de usuarios mediante `AuthController.php`.
+- **Estado:** decisión de arquitectura acordada y documentada; todavía no se han creado controladores ni repositorios, ni se ha modificado código en AWS o GitHub aparte de esta documentación.
+- **Siguiente paso:** continuar definiendo el diseño de las responsabilidades y el flujo de las operaciones antes de crear los archivos.
