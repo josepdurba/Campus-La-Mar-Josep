@@ -895,3 +895,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Esta decisión es coherente con el requisito funcional previo de poder desactivar/reactivar perfiles y conservar el historial.
 - **Alcance:** se acuerda el comportamiento funcional; todavía no se ha comprobado si los valores actuales de la columna `estado` permiten representar todos los estados necesarios ni se ha modificado el esquema o los datos de MySQL.
 - **Estado:** decisión acordada y documentada; implementación y revisión del catálogo/columna de estados pendientes.
+
+
+### 2026-12-10 — Revisión de todos los scripts SQL versionados
+
+- Se revisan los cinco archivos de la carpeta `database/` en la rama `main`: `01_creacion.sql`, `02_datos_pruebas.sql`, `03_consultas.sql`, `04_pruebas_integridad.sql` y `06_copia_seguridad.sql`.
+- **Esquema de referencia:** `database/01_creacion.sql` es el DDL actualizado. En `usuarios` existen los campos `id`, `nombre`, `apellidos`, `documento_identidad`, `email`, `telefono`, `fecha_nacimiento`, `password_hash`, `estado` y `fecha_creacion`. El ENUM `estado` admite `pendiente`, `activo` y `rechazado`; no incluye un estado de baja/inactivo.
+- En `usuarios` no existen `fecha_alta`, `fecha_baja` ni un booleano `activo`. `fecha_creacion` registra la creación original del registro y puede conservar esa función; no equivale necesariamente a la fecha en que Secretaría aprueba/activa la cuenta.
+- En el DDL actual, `matriculas` contiene `id`, `persona_id`, `curso_id`, `estado_id` y `fecha_matricula`. No contiene un campo booleano `activo`; el estado de matrícula se resuelve mediante la FK `estado_id` a `estados_matricula`.
+- El esquema actual contiene 17 tablas. Incluye `estados_solicitud`, pero no `estados_registro`.
+- **Inconsistencia detectada:** `02_datos_pruebas.sql`, `03_consultas.sql`, `04_pruebas_integridad.sql` y `06_copia_seguridad.sql` corresponden al modelo anterior. Utilizan `grupos`, `alumno_id`, `grupo_id`, `matricula_id` y/o columnas ENUM `estado` en matrículas/asistencias/listas de espera, que no coinciden con el DDL actual. El archivo `06_copia_seguridad.sql` además contiene un volcado de la base `campus_la_mar_pruebas` con el esquema antiguo.
+- Por tanto, los scripts 02, 03 y 04 no deben considerarse compatibles con `01_creacion.sql` en su estado actual ni ejecutarse en conjunto sin actualizarlos. No se ejecutó ningún SQL ni se consultó/modificó AWS o MySQL durante esta revisión.
+- **Decisión pendiente:** para implementar la baja lógica habrá que ampliar el ENUM de `usuarios.estado` o sustituirlo por un catálogo de estados; también habrá que decidir si se añade `fecha_baja`. No se modifica aún el esquema. La fecha original de creación ya está cubierta por `fecha_creacion`.
+- **Estado:** revisión estática de los cinco scripts completada; coherencia de los scripts auxiliares pendiente de corregir; estructura real de AWS no contrastada en esta sesión.
