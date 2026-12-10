@@ -727,3 +727,21 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Precaución de diseño:** el archivo puente público solo incluye el punto de entrada privado; no convierte por sí mismo el backend en una API completa ni establece autenticación/autorización. La ruta absoluta evita exponer la ubicación privada como URL, pero el endpoint público debe validar métodos, rutas y entradas conforme se implementen funcionalidades.
 - **Estado:** clase PDO implementada y conexión probada; backend/index.php implementado y sintaxis revisada; api.php creado y sintaxis revisada; DocumentRoot de Apache cambiado y funcionamiento principal confirmado por el usuario; comunicación HTTP frontend-backend pendiente de prueba.
 - **Siguiente paso:** probar por HTTP la ruta pública `/api.php` y verificar el JSON devuelto antes de conectar el JavaScript del frontend. No modificar AWS ni solicitar credenciales.
+
+
+## 34. Prueba HTTP pública y corrección de la numeración semanal
+
+### 2026-12-10 — Verificación externa del punto de entrada del backend
+
+- El usuario confirma que al abrir desde su navegador la URL pública `http://IP_PUBLICA/api.php` se muestra correctamente la respuesta JSON:
+  `{"status":"success","message":"Backend de Campus La Mar funcionando"}`.
+- Junto con la prueba previa `curl -i http://localhost/api.php`, queda comprobado que la ruta pública responde tanto desde el propio servidor WEB como desde el navegador externo.
+- La prueba acredita el recorrido navegador → Apache → `frontend/api.php` → `backend/index.php` y la devolución de JSON con HTTP 200 en la prueba local. No acredita todavía llamadas desde JavaScript mediante `fetch()`, rutas dinámicas, operaciones con datos, autenticación ni autorización.
+- **Estado:** comunicación HTTP pública con el punto de entrada inicial probada y confirmada por el usuario; integración JavaScript y API funcional pendientes.
+
+### 2026-12-10 — Corrección de la numeración del seguimiento semanal
+
+- El usuario aclara que la numeración de semanas utilizada en la planificación del proyecto es una numeración propia del proyecto, no la numeración ISO del calendario.
+- La semana que incluye el 18-11-2026 corresponde a la **semana 11** del proyecto. Por continuidad, el periodo 07-13 de diciembre de 2026 corresponde a la **semana 14**.
+- Se corrige el error del registro anterior: el archivo semanal no debe llamarse `semana-50-2026.md`; su nombre correcto es `semana-14-2026.md`.
+- En adelante, los diarios utilizarán la numeración de semanas del proyecto y no la numeración ISO. La planificación maestra deberá ser la referencia para mantener la correspondencia.
