@@ -982,3 +982,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se actualiza el diario `docs/04-planificacion/semana-14-2026.md` para dejar constancia de esta separación.
 - **Regla futura:** continuar actualizando el diario semanal durante el trabajo y preparar un documento de entrega independiente para cada semana que deba presentarse.
 - **Estado:** criterio acordado y primer informe creado en GitHub `main`.
+
+
+### 2026-12-10 — Fusión de feature/fetch-api-backend en main
+
+- Se revisa la comparación remota de GitHub entre `main` y `feature/fetch-api-backend`: antes de la fusión, la rama feature aparecía 4 commits por delante y 0 por detrás.
+- Se localiza una solicitud de cambios ya existente: PR #134, «Feature/fetch api backend», con destino `main`.
+- El usuario solicita revisar e intentar incorporar la rama feature a `main`. Se fusiona la PR #134 mediante GitHub usando un merge commit.
+- GitHub confirma: `merged: true`, mensaje «Pull Request successfully merged».
+- SHA del merge commit: `12c79ec71b5f1f035f47d818c6cca71a8183433a`.
+- Comprobación posterior: comparación `main` (base) frente a `feature/fetch-api-backend` (head) devuelve `status: behind`, `ahead_by: 0`, `behind_by: 1`. Por tanto, la rama feature ya no tiene commits exclusivos; queda un commit por detrás debido al merge commit creado en `main`.
+- La operación se ha realizado en GitHub; no se ha modificado el repositorio local del ordenador ni el servidor AWS. No se ha ejecutado ningún comando Git en AWS.
+- **Pendiente:** cuando el usuario quiera sincronizar su repositorio local, deberá hacer fetch y actualizar su rama `main`; no hacer push desde una copia local antigua sin comprobar antes su estado. Se mantiene la decisión de trabajar habitualmente solo en `main` y dejar la rama feature como histórica.
+- **Límite de revisión:** la comparación de GitHub informó de 4 commits de diferencia, pero no proporcionó estadísticas de archivos en la respuesta; no se atribuyen cambios concretos a esos commits sin revisar su contenido.
