@@ -25,7 +25,7 @@ if (loginForm) {
     });
 }
 
-fetch('/api.php')
+fetch('/api.php?accion=estado')
     .then(response => {
         if (!response.ok) {
             throw new Error('Error HTTP: ' + response.status);
