@@ -937,3 +937,12 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se crea la copia documental equivalente en GitHub `main`: `backend/controllers/EstadoController.php`.
 - **Pendiente:** modificar `backend/index.php` para cargar y utilizar el controlador; después probar por HTTP la acción `accion=estado` y una acción desconocida.
 - **Estado:** controlador creado y sintaxis comprobada; integración y prueba HTTP pendientes.
+
+### 2026-12-10 — Integración de EstadoController en el enrutador
+
+- Se actualiza `backend/index.php` para cargar `controllers/EstadoController.php` mediante `require_once`.
+- La acción `estado` instancia `EstadoController` y obtiene los datos mediante `obtenerEstado()`.
+- El enrutador conserva la responsabilidad de establecer el código HTTP y convertir el resultado a JSON: HTTP 200 para `estado` y HTTP 404 para acciones desconocidas.
+- El usuario ejecuta `php -l` sobre `backend/index.php` y confirma que no hay errores de sintaxis.
+- Se actualizan las copias documentales de `backend/index.php` y esta documentación en GitHub `main`.
+- **Pendiente:** probar mediante HTTP `/api.php?accion=estado` y una acción inexistente; adaptar el `fetch()` de `frontend/js/script.js` para enviar `accion=estado`, ya que actualmente llama a `/api.php` sin parámetro.
