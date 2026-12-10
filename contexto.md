@@ -297,8 +297,7 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Esto obliga actualmente a actualizar la IP pública del servidor WEB en los distintos lugares donde se utiliza para conectar, entre ellos VS Code y el túnel SSH de MySQL Workbench.- El usuario comparte esta entrada de su archivo de configuración SSH de VS Code (se omite la IP concreta y la ruta local de la clave por no ser necesarias para la documentación):
   ```sshconfig
   Host campus-aws
-      HostName <IP_PUBLICA_ACTUAL_DEL_WEB>
-      User ubuntu
+      HostName <IP_PUBLICA_ACTUAL_DEL_WEB>      User ubuntu
       IdentityFile <RUTA_LOCAL_A_LA_CLAVE_PEM>
   ```
 - El alias SSH `campus-aws` permite conectarse usando ese nombre desde VS Code; el valor que cambia es `HostName`.
@@ -598,7 +597,6 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Siguiente paso:** obtener desde el terminal remoto la salida de `pwd`, `git status --short --branch` y `ls -la` ejecutados desde `/var/www/html/campus-la-mar`. Esto permitirá confirmar si es un repositorio Git y si hay cambios locales.
 - **Estado:** diferencia de estructura confirmada por el usuario; causa y estado de sincronización pendientes. Sin cambios en servidor, código o BD.
 
-
 ## 29. Organización física del frontend y backend en el servidor WEB
 
 ### 2026-12-10 — Separación de carpetas en Ubuntu y comprobación inicial del entorno
@@ -711,3 +709,21 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Límite:** la prueba se ha realizado desde PHP CLI bajo `www-data`; todavía no se ha probado una petición HTTP real ni se ha implementado el punto de entrada definitivo del backend.
 - **Estado:** configuración privada protegida y conexión PDO probada correctamente. El archivo `test_pdo.php` sigue siendo temporal y debe eliminarse tras cerrar la comprobación.
 - **Siguiente paso:** eliminar el script temporal y, después, diseñar el punto de entrada seguro y el mecanismo de comunicación frontend/backend antes de implementar endpoints funcionales.
+
+## 33. Punto de entrada del backend y publicación principal en Apache
+
+### 2026-12-10 — Clase PDO, entrada del backend y acceso desde la IP pública
+
+- El usuario confirma que se utilizará una solución básica con **PHP nativo y PDO**, sin framework.
+- Se crea en el servidor WEB `/var/www/campus-la-mar/backend/config/Database.php`. La clase `Database` mantiene una conexión estática y su método `connect()` carga la configuración privada desde `/var/www/campus-la-mar/config/database.php`, construye el DSN MySQL y devuelve una instancia PDO.
+- Se prueba la clase mediante PHP CLI como usuario `www-data`: `sudo -u www-data php -r 'require "/var/www/campus-la-mar/backend/config/Database.php"; Database::connect(); echo "CLASE DATABASE FUNCIONANDO CORRECTAMENTE\\n";'`. El usuario confirma el mensaje de éxito. **Resultado:** la clase carga la configuración protegida y establece conexión PDO con MySQL.
+- Se crea `/var/www/campus-la-mar/backend/index.php` como punto de entrada inicial. Devuelve una respuesta JSON con estado `success` y mensaje informativo. Al revisar su contenido se detecta que faltaba el punto y coma final de `json_encode()`; el usuario lo corrige y `php -l /var/www/campus-la-mar/backend/index.php` devuelve `No syntax errors detected`.
+- Se identifica que Apache utiliza `/var/www/html` como DocumentRoot y el VirtualHost `000-default.conf`. El usuario realiza una copia de seguridad en `/etc/apache2/sites-available/000-default.conf.bak`.
+- Se cambia el DocumentRoot del VirtualHost a `/var/www/html/campus-la-mar/frontend` y se añade un bloque `<Directory>` para ese directorio con `Options -Indexes`, `AllowOverride All` y `Require all granted`. Tras corregir un error inicial en la línea `DocumentRoot`, el usuario confirma que Apache acepta la configuración, recarga el servicio y que al introducir únicamente la IP pública se muestra Campus La Mar.
+- Se revisan los permisos del backend: directorio `/var/www/campus-la-mar/backend` con `root:root` y modo `755`; archivo `backend/index.php` con `root:root` y modo `644`. Estos permisos permiten que el proceso PHP de Apache lea el punto de entrada privado.
+- Se crea el archivo puente público `/var/www/html/campus-la-mar/frontend/api.php`, cuyo contenido requiere mediante ruta absoluta `/var/www/campus-la-mar/backend/index.php`. El usuario confirma que `php -l /var/www/html/campus-la-mar/frontend/api.php` no detecta errores de sintaxis.
+- **Arquitectura física actual comunicada y comprobada durante esta sesión:** frontend público en `/var/www/html/campus-la-mar/frontend/`; backend en `/var/www/campus-la-mar/backend/`; credenciales en `/var/www/campus-la-mar/config/database.php`, fuera del DocumentRoot y del repositorio.
+- **Límites de las pruebas:** se ha probado la conexión PDO mediante CLI y la sintaxis PHP de los dos puntos de entrada; también se ha comprobado en navegador que la IP pública muestra el frontend. Todavía no se ha realizado una petición HTTP a `/api.php`, no se ha comprobado la respuesta JSON desde el navegador o mediante `curl`, y no se ha probado una llamada `fetch()` desde JavaScript. El endpoint actual es solo una respuesta JSON estática: aún no enruta acciones ni utiliza controladores.
+- **Precaución de diseño:** el archivo puente público solo incluye el punto de entrada privado; no convierte por sí mismo el backend en una API completa ni establece autenticación/autorización. La ruta absoluta evita exponer la ubicación privada como URL, pero el endpoint público debe validar métodos, rutas y entradas conforme se implementen funcionalidades.
+- **Estado:** clase PDO implementada y conexión probada; backend/index.php implementado y sintaxis revisada; api.php creado y sintaxis revisada; DocumentRoot de Apache cambiado y funcionamiento principal confirmado por el usuario; comunicación HTTP frontend-backend pendiente de prueba.
+- **Siguiente paso:** probar por HTTP la ruta pública `/api.php` y verificar el JSON devuelto antes de conectar el JavaScript del frontend. No modificar AWS ni solicitar credenciales.
