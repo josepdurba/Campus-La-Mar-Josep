@@ -97,8 +97,7 @@ Se realizó una lectura estática de los archivos de texto del frontend. No se e
 - No se observó validación explícita del formato del correo en JavaScript. Como el formulario usa `novalidate`, no debe darse por hecho que la validación nativa del navegador se esté aplicando.
 
 ### `frontend/img/logo.png`
-- El fichero revisado ocupa aproximadamente 1,43 MB.
-- Se recomienda optimizarlo y valorar formatos como WebP o SVG si el recurso original lo permite.
+- El fichero revisado ocupa aproximadamente 1,43 MB.- Se recomienda optimizarlo y valorar formatos como WebP o SVG si el recurso original lo permite.
 
 ## 4. Incidencias y mejoras identificadas
 
@@ -197,8 +196,7 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
   - `asistencias` se relaciona con `usuarios`, `sesiones` y `estados_asistencia`; ya no utiliza `matricula_id`.
   - Los estados de matrículas, listas de espera, asistencias y solicitudes se normalizan en tablas independientes, en lugar de ENUM en esas tablas.
   - `cursos` incorpora `asignatura` e `idioma`.  - Se incorporan `comunicaciones` y `solicitudes_registro`.
-- **Archivo actualizado en GitHub:** `database/01_creacion.sql`. Se ha reemplazado su contenido con las 17 definiciones facilitadas, ordenadas para crear primero las tablas referenciadas por claves foráneas. Se conserva `USE campus_la_mar;`.
-- No se han copiado los valores actuales de `AUTO_INCREMENT` del volcado, porque son contadores de estado de la base de datos y no necesarios para definir la estructura inicial.
+- **Archivo actualizado en GitHub:** `database/01_creacion.sql`. Se ha reemplazado su contenido con las 17 definiciones facilitadas, ordenadas para crear primero las tablas referenciadas por claves foráneas. Se conserva `USE campus_la_mar;`.- No se han copiado los valores actuales de `AUTO_INCREMENT` del volcado, porque son contadores de estado de la base de datos y no necesarios para definir la estructura inicial.
 - **Revisión estática realizada:** se comprobó que las tablas referenciadas aparecen antes que las tablas dependientes en el script actualizado. No se ha ejecutado el SQL en MySQL ni se ha probado contra el servidor AWS.
 - **Importante:** el archivo representa la estructura DDL facilitada por el usuario; no modifica automáticamente una base de datos ya existente. Para aplicar cambios a una BD con datos habría que preparar y revisar migraciones `ALTER TABLE`/migración de datos, no volver a ejecutar sin más el script de creación.
 - **Estado:** archivo SQL actualizado en GitHub; ejecución y validación real en MySQL pendientes.
@@ -297,8 +295,7 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 
 ### 2026-11-26 — El usuario comparte su configuración SSH
 - El usuario confirma que la instancia WEB forma parte de un plan de estudios y debe **detenerse** cuando no la utiliza. Al volver a iniciarla, cambia la IP pública asignada automáticamente por AWS.
-- Esto obliga actualmente a actualizar la IP pública del servidor WEB en los distintos lugares donde se utiliza para conectar, entre ellos VS Code y el túnel SSH de MySQL Workbench.
-- El usuario comparte esta entrada de su archivo de configuración SSH de VS Code (se omite la IP concreta y la ruta local de la clave por no ser necesarias para la documentación):
+- Esto obliga actualmente a actualizar la IP pública del servidor WEB en los distintos lugares donde se utiliza para conectar, entre ellos VS Code y el túnel SSH de MySQL Workbench.- El usuario comparte esta entrada de su archivo de configuración SSH de VS Code (se omite la IP concreta y la ruta local de la clave por no ser necesarias para la documentación):
   ```sshconfig
   Host campus-aws
       HostName <IP_PUBLICA_ACTUAL_DEL_WEB>
@@ -397,8 +394,7 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Consulta pública de la oferta formativa sin iniciar sesión.
 - Una única cuenta por persona y posibilidad de asignar varios roles.
 - Roles previstos: alumno, profesor y Secretaría/Administrador (un mismo perfil).
-- DNI/NIE obligatorio y único; fecha completa de nacimiento almacenada.
-- Registro mediante solicitud revisada por Secretaría; aceptación o rechazo antes de habilitar las funciones de la cuenta.
+- DNI/NIE obligatorio y único; fecha completa de nacimiento almacenada.- Registro mediante solicitud revisada por Secretaría; aceptación o rechazo antes de habilitar las funciones de la cuenta.
 - Solicitud de matrícula por parte del alumno y revisión por Secretaría.
 - Cursos con plazas limitadas; lista de espera ordenada estrictamente por llegada y asignación automática de la primera plaza cuando se libera una.
 - Si un grupo presencial no alcanza el mínimo de 8 alumnos, se aplaza a otra convocatoria; las inscripciones se conservan para la siguiente fecha. Esta regla aparece en la entrevista.
@@ -498,7 +494,6 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Pendiente de verificar antes del primer cambio:** comprobar si `develop` ya existe en GitHub y cuál es su estado respecto a `main`. Si no existe, habrá que crearla desde la base acordada, sin alterar ni sobrescribir el trabajo existente.
 - **Estado:** estrategia de ramas acordada; no se ha creado ni cambiado ninguna rama en esta actualización.
 
-
 ### 2026-11-26 — Confirmación de la rama `develop`
 
 - El usuario confirma que la rama **`develop` ya existe** en el repositorio.
@@ -546,3 +541,15 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se marcan sesiones anteriores como completadas, porque su realización no se ha confirmado.
 - En el momento de crear el registro no se han realizado cambios de código ni de base de datos, ni se han ejecutado pruebas técnicas.
 - **Estado:** sistema de seguimiento semanal creado en `main`; semana 50 en curso. El diario se actualizará conforme avance el trabajo.
+
+## 25. Primera inspección del repositorio para iniciar el desarrollo
+
+### 2026-12-10 — Revisión de ramas y estructura versionada
+
+- Se consultan las ramas del repositorio: existen `main` y `develop`. La cabeza de `develop` observada es `796addac6b9153e3177ba77d170577fedcd0bda7`.
+- Se inspecciona el árbol recursivo de `develop`. Contiene README, scripts SQL, documentación de análisis/requisitos/diseño y frontend PHP/CSS/JavaScript.
+- En el árbol consultado de `develop` no aparece una carpeta de backend ni archivos identificables de conexión a BD o autenticación. Esta observación se limita al contenido versionado en GitHub: no permite concluir que no exista código adicional en el servidor WEB o en el entorno local.
+- El esquema SQL y el frontend sí están versionados en `develop`.
+- No se crea ninguna rama, no se modifica código ni se ejecutan pruebas en esta revisión.
+- **Conclusión y siguiente paso:** antes de iniciar una funcionalidad, localizar el backend que se utiliza actualmente (si existe fuera del repositorio) y revisar su estructura. Se debe confirmar con el usuario si está en el servidor WEB o en otra ubicación, para evitar duplicar trabajo o sobrescribir archivos no versionados.
+- **Estado:** revisión estructural de GitHub realizada; backend y estado real del servidor WEB pendientes de verificar.
