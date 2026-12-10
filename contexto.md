@@ -784,3 +784,14 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Excepción de seguridad: nunca se copiarán a GitHub credenciales, contraseñas, claves privadas, secretos, datos personales ni archivos sensibles. En esos casos se documentará solo la finalidad y el cambio no sensible.
 - Esta regla no implica sincronización automática: AWS, GitHub y el ordenador personal siguen siendo entornos independientes.
 - **Estado:** regla acordada y vigente para todos los cambios posteriores.
+
+## 38. Reanudación de la integración JavaScript/backend
+
+### 2026-12-10 — Preparación de la prueba fetch
+
+- Se retoma el trabajo en la rama de desarrollo `feature/fetch-api-backend`, creada desde `develop`.
+- El usuario confirma que ya tiene en su ordenador los archivos documentales `backend/index.php` y `backend/config/Database.php` de esa rama.
+- Se mantiene como siguiente objetivo una prueba sencilla de comunicación desde JavaScript mediante `fetch('/api.php')`, que leerá la respuesta JSON estática del backend.
+- Esta prueba no implementará autenticación, no enviará credenciales y no realizará consultas ni modificaciones en MySQL.
+- Antes de cerrar el cambio, el archivo JavaScript modificado en AWS deberá copiarse fielmente a su equivalente documental en GitHub, conforme a la regla del apartado 37.
+- **Estado:** prueba fetch pendiente de implementar y ejecutar en el navegador; no se han modificado archivos del servidor durante esta reanudación.
