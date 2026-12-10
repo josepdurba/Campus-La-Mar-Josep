@@ -553,3 +553,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se crea ninguna rama, no se modifica código ni se ejecutan pruebas en esta revisión.
 - **Conclusión y siguiente paso:** antes de iniciar una funcionalidad, localizar el backend que se utiliza actualmente (si existe fuera del repositorio) y revisar su estructura. Se debe confirmar con el usuario si está en el servidor WEB o en otra ubicación, para evitar duplicar trabajo o sobrescribir archivos no versionados.
 - **Estado:** revisión estructural de GitHub realizada; backend y estado real del servidor WEB pendientes de verificar.
+
+## 26. Ubicación del proyecto en el servidor WEB y separación frontend/backend
+
+### 2026-12-10 — Confirmación de la ruta de trabajo y decisión de arquitectura
+
+- El usuario confirma que el proyecto se encuentra en el servidor Ubuntu WEB, en la ruta absoluta **`/var/www/html/campus-la-mar`**.
+- El usuario accede a los archivos del servidor mediante **VS Code Remote SSH**. Esta es la carpeta del proyecto que debe abrirse en VS Code cuando se conecte al servidor.
+- Se corrige la suposición anterior de que el repositorio pudiera estar clonado en `/home/ubuntu/Campus-La-Mar-Josep`: esa ruta no está confirmada y no debe utilizarse como referencia.
+- El usuario decide mantener **frontend y backend separados** dentro del proyecto. La organización propuesta es orientativa; todavía no se han creado carpetas ni archivos nuevos.
+- No se ha inspeccionado el contenido actual de `/var/www/html/campus-la-mar` ni se han realizado cambios en el servidor.
+- **Estado:** ruta del proyecto confirmada por el usuario; separación frontend/backend acordada; estructura física y estado de Git en el servidor pendientes de inspección.
+- **Próximo paso:** cuando se vaya a comenzar la implementación, revisar la estructura existente en esa ruta y el estado del repositorio antes de crear la rama de trabajo o modificar archivos.
+
