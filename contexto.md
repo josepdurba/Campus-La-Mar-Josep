@@ -852,3 +852,15 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se actualiza la copia documental de `backend/index.php` en GitHub `main` para reflejar fielmente el archivo del servidor. GitHub continúa siendo una copia independiente; no existe sincronización automática con AWS.
 - Se mantiene el uso de HTTP sin TLS en el entorno actual. No introducir credenciales reales hasta configurar HTTPS.
 - **Siguiente paso:** diseñar la separación del enrutador y los controladores antes de añadir operaciones que consulten o modifiquen datos.
+
+## 42. Gestión de contraseñas de las cuentas de prueba — pendiente
+
+### 2026-12-10 — Identificación de hashes ficticios en usuarios de prueba
+
+- El usuario comparte seis registros de ejemplo de la tabla de usuarios. Los valores actuales de `password_hash` son marcadores ficticios (`hash_prueba_1` a `hash_prueba_6`), no hashes válidos generados por PHP.
+- Se acuerda expresamente **dejar esta tarea pendiente** y continuar con la estructura del backend. No se modifican registros ni contraseñas en MySQL en esta sesión.
+- Cuando se aborde la autenticación, se deberá preparar un proceso controlado para establecer contraseñas temporales, generar hashes con `password_hash()` (algoritmo `PASSWORD_DEFAULT`), verificar con `password_verify()` y evaluar actualización con `password_needs_rehash()`.
+- Se deberá contemplar el cambio posterior de contraseña temporal y no guardar contraseñas en texto plano ni versionarlas en GitHub.
+- La contraseña válida no debe permitir el acceso a una cuenta cuyo estado no sea `activo`. En particular, las cuentas pendientes de aprobación deben continuar bloqueadas hasta que Secretaría las apruebe.
+- **Estado:** pendiente de diseño e implementación. No se han generado contraseñas, actualizado hashes ni probado autenticación.
+- **Prioridad temporal:** posponer hasta que estén preparados el enrutamiento y los controladores básicos del backend.
