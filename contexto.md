@@ -919,3 +919,12 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se mantiene la distinción funcional: `rechazado` indica una solicitud de registro denegada; `inactivo` indica una cuenta existente dada de baja. Las cuentas inactivas no podrán autenticarse y su historial relacionado se conservará.
 - **Aplazamiento explícito:** no se modifica ahora `database/01_creacion.sql`, no se ejecutan migraciones ni se altera la base de datos de AWS. Los cambios se aplicarán cuando se aborde la gestión de usuarios.
 - **Estado:** decisiones funcionales acordadas y documentadas; implementación pendiente.
+
+### 2026-12-10 — Continuación de la estructuración de controladores
+
+- El usuario indica que quiere continuar el trabajo en `EstadoController.php`.
+- Se consulta la rama `main`: existe `backend/index.php` con la acción GET `accion=estado`, pero no existe todavía `backend/controllers/EstadoController.php` ni `backend/controllers/AuthController.php`.
+- La última arquitectura acordada separa `AuthController.php` (autenticación), `UsuarioController.php` (gestión/consulta de usuarios) y `UsuarioRepository.php` (consultas SQL de usuarios). Ninguno de esos archivos se ha creado.
+- Queda pendiente aclarar si el usuario quiere crear un `EstadoController.php` para extraer la respuesta de estado/salud de la API del enrutador, o si se refería a otro controlador. No se crea ni modifica código hasta aclararlo.
+- Se mantienen aplazados los cambios de esquema de usuarios acordados en esta sesión: añadir `inactivo` a `usuarios.estado` y añadir `fecha_baja`; no se toca SQL ni MySQL.
+- **Estado:** revisión del repositorio completada; objetivo exacto del siguiente controlador pendiente de confirmar.
