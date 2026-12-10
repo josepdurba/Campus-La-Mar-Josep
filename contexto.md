@@ -773,3 +773,14 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - El trabajo Git se realiza desde el ordenador personal con SourceTree. Las ramas y commits de GitHub sirven para organizar y documentar el proyecto, no para desplegar cambios en AWS.
 - **Regla operativa obligatoria:** nunca asumir que un archivo de GitHub coincide con el del servidor, ni que un commit, push, pull o merge modifica el servidor AWS. Para conocer el estado del servidor, pedir/consultar su contenido mediante las comprobaciones que realice el usuario. Para conocer el estado del repositorio, consultar GitHub o el estado local que facilite el usuario.
 - Esta aclaración prevalece sobre cualquier descripción anterior que pudiera sugerir sincronización, despliegue o correspondencia automática entre el servidor y Git.
+
+## 37. Copia documental obligatoria de los cambios realizados en AWS
+
+### 2026-12-10 — Regla de actualización de archivos
+
+- El usuario establece que cada vez que se cree o modifique un archivo del proyecto en el servidor AWS, el cambio correspondiente debe reflejarse también en su copia documental de GitHub.
+- Tras cada cambio en AWS, se revisará el contenido actualizado del archivo y se creará o actualizará su equivalente en GitHub, respetando fielmente el contenido real del servidor. No se adaptarán rutas ni código por motivos de sincronización o despliegue.
+- El cambio no se dará por cerrado hasta confirmar la actualización de GitHub y dejar disponible la copia para el ordenador personal mediante SourceTree.
+- Excepción de seguridad: nunca se copiarán a GitHub credenciales, contraseñas, claves privadas, secretos, datos personales ni archivos sensibles. En esos casos se documentará solo la finalidad y el cambio no sensible.
+- Esta regla no implica sincronización automática: AWS, GitHub y el ordenador personal siguen siendo entornos independientes.
+- **Estado:** regla acordada y vigente para todos los cambios posteriores.
