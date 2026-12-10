@@ -968,3 +968,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Alcance de la prueba:** solo se verifica la acción de estado/salud de la API. No se ha implementado autenticación, envío de credenciales, lectura/escritura de usuarios ni operaciones de negocio; tampoco se ha conectado todavía el enrutador con PDO.
 - **Estado:** petición fetch integrada y comprobada desde el navegador; copia en GitHub verificada. La API sigue siendo una estructura inicial de prueba.
 - **Siguiente paso:** comenzar una primera operación real del backend, definiendo antes el flujo y las responsabilidades entre controlador, repositorio y conexión PDO. Mantener pendientes la validación de métodos HTTP, el tratamiento coherente de errores y las pruebas de las futuras operaciones.
+
+
+## 46. Separación del seguimiento interno y los informes para la profesora
+
+### 2026-12-10 — Nuevo criterio de documentación semanal
+
+- El usuario establece que los resúmenes semanales destinados a la profesora deben mantenerse separados del diario interno del proyecto.
+- Los archivos `docs/04-planificacion/semana-XX-2026.md` seguirán siendo el registro interno y detallado: cronología de la sesión, decisiones, archivos consultados/modificados, pruebas, incidencias, estado y pendientes.
+- Se crearán informes independientes para la entrega docente dentro de `docs/04-planificacion/entregas/`, con una redacción más formal y sintética, centrada en el estado general, trabajo realizado, pruebas, decisiones y próximos pasos.
+- Ambos documentos deben ser coherentes y basarse exclusivamente en hechos confirmados. El informe docente no debe presentar como implementadas las decisiones todavía pendientes ni incluir detalles internos innecesarios.
+- Se crea `docs/04-planificacion/entregas/semana-14-2026.md` como primer informe para la profesora, correspondiente al trabajo del jueves 10-12-2026.
+- Se actualiza el diario `docs/04-planificacion/semana-14-2026.md` para dejar constancia de esta separación.
+- **Regla futura:** continuar actualizando el diario semanal durante el trabajo y preparar un documento de entrega independiente para cada semana que deba presentarse.
+- **Estado:** criterio acordado y primer informe creado en GitHub `main`.
