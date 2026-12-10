@@ -644,3 +644,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Decisión de arquitectura:** el backend permanecerá fuera de `/var/www/html`, en `/var/www/campus-la-mar/backend`, para que sus archivos no sean directamente accesibles mediante URL. El frontend se comunicará con lógica PHP del backend en el servidor; el mecanismo concreto de comunicación y el punto de entrada seguro quedan pendientes de diseñar.
 - **Siguiente paso:** comprobar el acceso autenticado al servidor MySQL sin compartir contraseñas en el chat y, posteriormente, preparar la configuración PDO con credenciales protegidas fuera del directorio público y del repositorio.
 - **Estado:** estructura de carpetas creada y verificada; entorno PHP/Apache y extensiones comprobados; conectividad TCP con MySQL probada; autenticación MySQL y conexión PDO pendientes.
+
+
+## 30. Autenticación MySQL desde el servidor WEB
+
+### 2026-12-10 — Prueba de inicio de sesión con el cliente MySQL
+
+- El usuario confirma que el cliente instalado en Ubuntu WEB informa: **MySQL 8.4.13**.
+- Desde el servidor WEB se ejecuta `mysql -h 172.31.30.194 -P 3306 -u campus_admin -p` y el usuario confirma que ha conseguido conectarse.
+- Esto verifica, además de la conectividad TCP ya comprobada, que el servidor MySQL acepta la autenticación de `campus_admin` desde el servidor WEB con la contraseña introducida de forma interactiva.
+- La contraseña no se ha compartido en el chat ni se ha guardado en documentación.
+- **Pendiente:** comprobar qué base de datos y privilegios están disponibles para la cuenta, y realizar una prueba de conexión desde PHP mediante PDO. La conexión del cliente MySQL no demuestra por sí sola que PDO esté configurado correctamente.
+- No se han ejecutado consultas de modificación ni cambios en el esquema o los datos.
+- **Estado:** autenticación MySQL desde WEB confirmada por el usuario; conexión PHP/PDO pendiente.
+- **Siguiente paso:** realizar consultas exclusivamente de lectura para identificar la cuenta autenticada y la base de datos accesible; después preparar una prueba PDO segura sin mostrar ni registrar credenciales.
