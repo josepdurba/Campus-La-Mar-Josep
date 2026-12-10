@@ -97,7 +97,6 @@ Se realizó una lectura estática de los archivos de texto del frontend. No se e
 - No se observó validación explícita del formato del correo en JavaScript. Como el formulario usa `novalidate`, no debe darse por hecho que la validación nativa del navegador se esté aplicando.
 
 ### `frontend/img/logo.png`
-
 - El fichero revisado ocupa aproximadamente 1,43 MB.
 - Se recomienda optimizarlo y valorar formatos como WebP o SVG si el recurso original lo permite.
 
@@ -197,8 +196,7 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
   - `matriculas` y `listas_espera` se relacionan directamente con `usuarios` y `cursos), mediante `persona_id`, `curso_id` y `estado_id`.
   - `asistencias` se relaciona con `usuarios`, `sesiones` y `estados_asistencia`; ya no utiliza `matricula_id`.
   - Los estados de matrículas, listas de espera, asistencias y solicitudes se normalizan en tablas independientes, en lugar de ENUM en esas tablas.
-  - `cursos` incorpora `asignatura` e `idioma`.
-  - Se incorporan `comunicaciones` y `solicitudes_registro`.
+  - `cursos` incorpora `asignatura` e `idioma`.  - Se incorporan `comunicaciones` y `solicitudes_registro`.
 - **Archivo actualizado en GitHub:** `database/01_creacion.sql`. Se ha reemplazado su contenido con las 17 definiciones facilitadas, ordenadas para crear primero las tablas referenciadas por claves foráneas. Se conserva `USE campus_la_mar;`.
 - No se han copiado los valores actuales de `AUTO_INCREMENT` del volcado, porque son contadores de estado de la base de datos y no necesarios para definir la estructura inicial.
 - **Revisión estática realizada:** se comprobó que las tablas referenciadas aparecen antes que las tablas dependientes en el script actualizado. No se ha ejecutado el SQL en MySQL ni se ha probado contra el servidor AWS.
@@ -298,7 +296,6 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 ## 16. Configuración SSH de VS Code y cambio de IP pública
 
 ### 2026-11-26 — El usuario comparte su configuración SSH
-
 - El usuario confirma que la instancia WEB forma parte de un plan de estudios y debe **detenerse** cuando no la utiliza. Al volver a iniciarla, cambia la IP pública asignada automáticamente por AWS.
 - Esto obliga actualmente a actualizar la IP pública del servidor WEB en los distintos lugares donde se utiliza para conectar, entre ellos VS Code y el túnel SSH de MySQL Workbench.
 - El usuario comparte esta entrada de su archivo de configuración SSH de VS Code (se omite la IP concreta y la ruta local de la clave por no ser necesarias para la documentación):
@@ -397,7 +394,6 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Criterio acordado:** la entrevista, requisitos, historias de usuario y modelos de datos son la referencia funcional y académica para implementar Campus La Mar. Antes de programar una funcionalidad, contrastar sus requisitos con estos documentos, el esquema MySQL vigente, los datos de prueba y el código existente.
 
 ### Resumen de decisiones funcionales encontradas
-
 - Consulta pública de la oferta formativa sin iniciar sesión.
 - Una única cuenta por persona y posibilidad de asignar varios roles.
 - Roles previstos: alumno, profesor y Secretaría/Administrador (un mismo perfil).
@@ -497,8 +493,7 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
   1. Mantener `develop` como rama de integración del trabajo en curso.
   2. Crear una rama específica desde la última versión de `develop` para cada funcionalidad, mejora o corrección.
   3. Realizar commits en esa rama secundaria.
-  4. Integrar la rama secundaria de vuelta en `develop` mediante merge o pull request tras revisar y probar los cambios.
-  5. Integrar en `main` únicamente versiones estables cuando corresponda.
+  4. Integrar la rama secundaria de vuelta en `develop` mediante merge o pull request tras revisar y probar los cambios.  5. Integrar en `main` únicamente versiones estables cuando corresponda.
 - No se deben desarrollar funcionalidades directamente en `main`.
 - **Pendiente de verificar antes del primer cambio:** comprobar si `develop` ya existe en GitHub y cuál es su estado respecto a `main`. Si no existe, habrá que crearla desde la base acordada, sin alterar ni sobrescribir el trabajo existente.
 - **Estado:** estrategia de ramas acordada; no se ha creado ni cambiado ninguna rama en esta actualización.
@@ -538,3 +533,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Estado de avance:** el documento contiene el plan y un registro inicial de sesiones pendientes. En esta conversación no se ha confirmado qué sesiones se han completado ni el tiempo realmente dedicado; no se marca ninguna sesión como realizada por suposición.
 - **Próximo paso:** determinar qué sesiones o tareas se han completado desde la creación del plan y ajustar el calendario a la fecha actual, manteniendo las 28 sesiones como referencia flexible y sin imponer semanas naturales si no ha habido disponibilidad.
 - No se modifica la planificación semanal en esta actualización; solo se consulta y se registra su estado conocido.
+
+## 24. Seguimiento semanal del proyecto
+
+### 2026-12-10 — Inicio del diario semanal
+
+- El usuario acuerda separar la planificación prevista del registro del trabajo realmente realizado.
+- Se mantiene `docs/04-planificacion/planificacion.md` como documento maestro de las 28 sesiones.
+- Se establece un archivo Markdown por semana dentro de `docs/04-planificacion/`, con objetivos, registro de trabajo por fecha, decisiones, incidencias, estado, próximos pasos y resumen final.
+- Se crea `docs/04-planificacion/semana-50-2026.md` para el periodo del 7 al 13 de diciembre de 2026.
+- El registro comienza el jueves 10-12-2026. Se anotan la revisión de la planificación, el acuerdo sobre el sistema de seguimiento y la creación del diario semanal.
+- No se marcan sesiones anteriores como completadas, porque su realización no se ha confirmado.
+- En el momento de crear el registro no se han realizado cambios de código ni de base de datos, ni se han ejecutado pruebas técnicas.
+- **Estado:** sistema de seguimiento semanal creado en `main`; semana 50 en curso. El diario se actualizará conforme avance el trabajo.
