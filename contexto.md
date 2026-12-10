@@ -599,3 +599,48 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **No se debe** crear una carpeta `frontend/`, mover archivos, ejecutar `git pull`, hacer checkout ni cambiar configuración hasta conocer el estado Git y el contenido real de la carpeta del servidor.
 - **Siguiente paso:** obtener desde el terminal remoto la salida de `pwd`, `git status --short --branch` y `ls -la` ejecutados desde `/var/www/html/campus-la-mar`. Esto permitirá confirmar si es un repositorio Git y si hay cambios locales.
 - **Estado:** diferencia de estructura confirmada por el usuario; causa y estado de sincronización pendientes. Sin cambios en servidor, código o BD.
+
+
+## 29. Organización física del frontend y backend en el servidor WEB
+
+### 2026-12-10 — Separación de carpetas en Ubuntu y comprobación inicial del entorno
+
+- Se aclara expresamente que **el servidor Ubuntu WEB no está vinculado al repositorio Git**. El repositorio de GitHub está vinculado al ordenador del usuario, desde el que se suben/consultan los archivos. No se debe asumir que el servidor tiene un clon Git ni ejecutar allí operaciones Git para sincronizarlo.
+- El usuario reorganiza los archivos del sitio en el servidor para que el frontend quede dentro de **`/var/www/html/campus-la-mar/frontend/`**. El acceso web utilizado pasa a ser `http://IP/campus-la-mar/frontend/`.
+- Se acuerda mantener el backend fuera del directorio público de Apache, en **`/var/www/campus-la-mar/backend/`**, separado de `/var/www/html`.
+- El usuario crea y verifica estas carpetas vacías en el servidor:
+  - `/var/www/campus-la-mar/backend/config/`
+  - `/var/www/campus-la-mar/backend/controllers/`
+  - `/var/www/campus-la-mar/backend/models/`
+  - `/var/www/campus-la-mar/backend/services/`
+- La estructura física conocida queda así:
+  ```text
+  /var/www/html/campus-la-mar/
+  └── frontend/
+      ├── components/
+      ├── css/
+      ├── img/
+      ├── js/
+      ├── index.php
+      └── login.php
+
+  /var/www/campus-la-mar/
+  └── backend/
+      ├── config/
+      ├── controllers/
+      ├── models/
+      └── services/
+  ```
+- VS Code Remote SSH tuvo problemas de reconexión después de añadir la carpeta backend al espacio de trabajo. El usuario recuperó el acceso mediante una sesión SSH normal desde la terminal. Se dejó de utilizar el modo de depuración SSH `-vvv`, que mostraba mensajes `debug*` periódicos.
+- Comprobaciones realizadas desde el servidor WEB el 10-12-2026:
+  - PHP CLI: **8.5.4**.
+  - Apache: **2.4.66 (Ubuntu)**.
+  - `sudo apache2ctl -M | grep -i php`: devuelve `php_module (shared)`, por lo que Apache tiene cargado mod_php.
+  - `php -m | grep -Ei 'mysqli|pdo_mysql'`: aparecen `mysqli` y `pdo_mysql`.
+  - `nc -zv 172.31.30.194 3306`: devuelve `Connection to 172.31.30.194 3306 port [tcp/mysql] succeeded!`.
+- Estas pruebas confirman que PHP está disponible en CLI, que Apache carga el módulo PHP, que están instaladas las extensiones MySQLi y PDO MySQL y que existe conectividad TCP desde WEB hasta el puerto 3306 de la BD privada.
+- **Límites de las comprobaciones:** todavía no se ha probado una conexión autenticada a MySQL, no se han validado usuario/contraseña ni privilegios, no se ha ejecutado una conexión PDO desde PHP y no se ha probado un endpoint PHP desde el navegador después de la reorganización.
+- No se han creado archivos PHP de backend, no se han configurado credenciales, no se han cambiado permisos ni configuración de Apache y no se ha modificado la base de datos.
+- **Decisión de arquitectura:** el backend permanecerá fuera de `/var/www/html`, en `/var/www/campus-la-mar/backend`, para que sus archivos no sean directamente accesibles mediante URL. El frontend se comunicará con lógica PHP del backend en el servidor; el mecanismo concreto de comunicación y el punto de entrada seguro quedan pendientes de diseñar.
+- **Siguiente paso:** comprobar el acceso autenticado al servidor MySQL sin compartir contraseñas en el chat y, posteriormente, preparar la configuración PDO con credenciales protegidas fuera del directorio público y del repositorio.
+- **Estado:** estructura de carpetas creada y verificada; entorno PHP/Apache y extensiones comprobados; conectividad TCP con MySQL probada; autenticación MySQL y conexión PDO pendientes.
