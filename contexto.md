@@ -745,3 +745,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - La semana que incluye el 18-11-2026 corresponde a la **semana 11** del proyecto. Por continuidad, el periodo 07-13 de diciembre de 2026 corresponde a la **semana 14**.
 - Se corrige el error del registro anterior: el archivo semanal no debe llamarse `semana-50-2026.md`; su nombre correcto es `semana-14-2026.md`.
 - En adelante, los diarios utilizarán la numeración de semanas del proyecto y no la numeración ISO. La planificación maestra deberá ser la referencia para mantener la correspondencia.
+
+
+## 35. Integración inicial de JavaScript y corrección del diario semanal
+
+### 2026-12-10 — Preparación de la llamada fetch y revisión de GitHub
+
+- El usuario confirma que la ruta pública `/api.php` muestra correctamente el JSON esperado desde su navegador. Sumada a la prueba local con `curl -i http://localhost/api.php`, queda validada la comunicación HTTP del punto de entrada inicial desde el propio servidor y desde el exterior.
+- El usuario corrige la numeración semanal: se utiliza el contador propio del proyecto, no el número ISO. La semana que incluye el 18-11-2026 es la semana 11; por continuidad, la semana del 07 al 13-12-2026 es la semana 14.
+- La planificación maestra indica que las semanas son sesiones de trabajo del proyecto, no semanas naturales obligatorias; la correspondencia semanal indicada por el usuario se toma como referencia para los diarios.
+- Se comprobó que `docs/04-planificacion/semana-50-2026.md` no existe en la rama `main` consultada. Se utilizará el nombre correcto `docs/04-planificacion/semana-14-2026.md` para el registro de esta semana.
+- Se revisaron en GitHub, tanto en `main` como en `develop`, `frontend/js/script.js` y `frontend/login.php`. Ambos archivos tienen el mismo contenido en las dos ramas. El JavaScript actual solo valida campos del formulario de login y no realiza llamadas HTTP.
+- Se comprobó que `frontend/api.php` no existe en el repositorio GitHub `develop`, aunque sí existe en el servidor WEB. Esto confirma que el servidor y el repositorio no están sincronizados automáticamente y que no se debe asumir que sus archivos coinciden.
+- **Siguiente paso técnico:** antes de editar, contrastar el archivo `/var/www/html/campus-la-mar/frontend/js/script.js` del servidor con el del repositorio. Después se añadirá una llamada de prueba con `fetch('/api.php')` para comprobar desde el navegador la comunicación JavaScript → Apache → backend, sin implementar todavía autenticación ni operaciones de base de datos.
+- **Estado:** endpoint HTTP probado; JavaScript aún no integrado; diferencias de contenido servidor/repositorio identificadas y pendientes de resolver antes de editar.
