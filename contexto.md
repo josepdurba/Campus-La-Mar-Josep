@@ -685,3 +685,13 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se ha inspeccionado el contenido completo de la BD, ni es necesario para el siguiente paso.
 - **Estado:** conectividad TCP y autenticación MySQL probadas; visibilidad de `campus_la_mar` confirmada. Privilegios concretos sobre tablas y conexión PHP/PDO pendientes.
 - **Siguiente paso:** diseñar y ejecutar una prueba mínima de PDO desde PHP, con credenciales fuera del directorio público y del repositorio. Antes de crear archivos, acordar el procedimiento.
+
+### 2026-12-10 — Configuración privada de credenciales MySQL
+
+- Se crea en el servidor WEB el directorio `/var/www/campus-la-mar/config`, separado del document root de Apache y del repositorio Git.
+- Se identifica que los procesos de Apache se ejecutan como `www-data` (con el proceso maestro como `root`).
+- Se asigna al directorio `config` el propietario/grupo `root:www-data` y permisos `750`.
+- Se crea `/var/www/campus-la-mar/config/database.php` con host privado `172.31.30.194`, puerto `3306`, base `campus_la_mar` y usuario `campus_admin`. El usuario introduce la contraseña directamente en el servidor; no se comparte en el chat ni se incorpora a GitHub.
+- Se asigna al archivo `database.php` propietario/grupo `root:www-data` y permisos `640`. El usuario confirma que `ls -l` muestra `-rw-r-----` y grupo `www-data`.
+- **Estado:** ubicación privada y permisos restrictivos de la configuración confirmados por el usuario. Todavía no se ha probado que PHP lea el archivo ni que PDO establezca conexión.
+- **Siguiente paso:** comprobar permisos de recorrido de los directorios padre y preparar una prueba PDO temporal en una ubicación fuera del directorio público. No mostrar el contenido de `database.php`.
