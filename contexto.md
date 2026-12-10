@@ -759,3 +759,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se comprobó que `frontend/api.php` no existe en el repositorio GitHub `develop`, aunque sí existe en el servidor WEB. Esto confirma que el servidor y el repositorio no están sincronizados automáticamente y que no se debe asumir que sus archivos coinciden.
 - **Siguiente paso técnico:** antes de editar, contrastar el archivo `/var/www/html/campus-la-mar/frontend/js/script.js` del servidor con el del repositorio. Después se añadirá una llamada de prueba con `fetch('/api.php')` para comprobar desde el navegador la comunicación JavaScript → Apache → backend, sin implementar todavía autenticación ni operaciones de base de datos.
 - **Estado:** endpoint HTTP probado; JavaScript aún no integrado; diferencias de contenido servidor/repositorio identificadas y pendientes de resolver antes de editar.
+
+
+## 36. Aclaración definitiva sobre GitHub, ordenador personal y servidor AWS
+
+### 2026-12-10 — Separación de entornos y finalidad del repositorio
+
+- El usuario recalca que el servidor AWS (servidor WEB Ubuntu) **no está sincronizado con GitHub** y no forma parte del flujo Git.
+- El único entorno conectado al repositorio Git es el **ordenador personal del usuario**, mediante GitHub y SourceTree.
+- El servidor AWS y el repositorio Git son entornos independientes: los cambios realizados en uno **no se propagan automáticamente** al otro.
+- Los archivos que se suben a GitHub son copias documentales/de referencia del código y de la documentación del proyecto, para conservarlos y disponer de ellos en el ordenador personal. No debe interpretarse que GitHub despliega, actualiza o sincroniza el servidor.
+- Cuando se cree o modifique un archivo en el servidor y el usuario quiera conservar una copia en Git, se copiará su contenido al repositorio de forma explícita. La copia de Git debe reflejar el contenido que el usuario facilite o confirme, sin adaptar rutas ni código para hacerlos compatibles con AWS, salvo petición expresa.
+- El trabajo Git se realiza desde el ordenador personal con SourceTree. Las ramas y commits de GitHub sirven para organizar y documentar el proyecto, no para desplegar cambios en AWS.
+- **Regla operativa obligatoria:** nunca asumir que un archivo de GitHub coincide con el del servidor, ni que un commit, push, pull o merge modifica el servidor AWS. Para conocer el estado del servidor, pedir/consultar su contenido mediante las comprobaciones que realice el usuario. Para conocer el estado del repositorio, consultar GitHub o el estado local que facilite el usuario.
+- Esta aclaración prevalece sobre cualquier descripción anterior que pudiera sugerir sincronización, despliegue o correspondencia automática entre el servidor y Git.
