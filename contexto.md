@@ -247,7 +247,6 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Buenas prácticas acordadas como orientación:** no guardar contraseñas ni claves SSH en el repositorio; no compartir secretos en el chat; exportar el esquema SQL sin datos personales ni credenciales cuando se vaya a revisar; mantener copias de seguridad antes de cambios de estructura o datos.
 - **Estado:** herramientas comunicadas por el usuario; configuración exacta de conexiones y flujo Git aún pendiente de verificar.
 
-
 ## 14. Configuración de usuarios y túnel SSH para MySQL Workbench
 
 ### 2026-11-26 — Confirmación del usuario SSH y del mecanismo de conexión
@@ -497,8 +496,7 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 ### 2026-11-26 — Confirmación de la rama `develop`
 
 - El usuario confirma que la rama **`develop` ya existe** en el repositorio.
-- Se mantiene el flujo acordado: crear ramas secundarias desde `develop`, trabajar en ellas e integrarlas de vuelta en `develop`; reservar `main` para versiones estables.
-- Antes de cada tarea se comprobará el estado/actualización de `develop` y de la rama de trabajo correspondiente.
+- Se mantiene el flujo acordado: crear ramas secundarias desde `develop`, trabajar en ellas e integrarlas de vuelta en `develop`; reservar `main` para versiones estables.- Antes de cada tarea se comprobará el estado/actualización de `develop` y de la rama de trabajo correspondiente.
 - **Estado:** existencia de `develop` confirmada por el usuario. No se ha modificado ninguna rama ni código en esta actualización.
 
 
@@ -695,3 +693,21 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se asigna al archivo `database.php` propietario/grupo `root:www-data` y permisos `640`. El usuario confirma que `ls -l` muestra `-rw-r-----` y grupo `www-data`.
 - **Estado:** ubicación privada y permisos restrictivos de la configuración confirmados por el usuario. Todavía no se ha probado que PHP lea el archivo ni que PDO establezca conexión.
 - **Siguiente paso:** comprobar permisos de recorrido de los directorios padre y preparar una prueba PDO temporal en una ubicación fuera del directorio público. No mostrar el contenido de `database.php`.
+## 32. Configuración privada y prueba de conexión PDO
+
+### 2026-12-10 — Verificación de permisos y conexión PHP/MySQL
+
+- Se comprueban los directorios `/var/www/campus-la-mar`, `/var/www/campus-la-mar/backend` y `/var/www/campus-la-mar/config`.
+- Resultados comunicados:
+  - `/var/www/campus-la-mar`: propietario/grupo `root:root`, permisos `755`.
+  - `/var/www/campus-la-mar/backend`: propietario/grupo `root:root`, permisos `755`.
+  - `/var/www/campus-la-mar/config`: propietario/grupo `root:www-data`, permisos `750`.
+- Los permisos permiten a `www-data` atravesar los directorios padre y acceder al directorio `config` por pertenencia al grupo, sin necesidad de modificar permisos.
+- Se crea en `/var/www/campus-la-mar/backend/test_pdo.php` un script temporal que carga la configuración privada, construye el DSN PDO MySQL y ejecuta únicamente `SELECT 1`. No se coloca en el directorio público.
+- El archivo temporal queda con propietario/grupo `root:www-data` y permisos `640` (`-rw-r-----`), confirmado por el usuario.
+- El usuario ejecuta la prueba como el usuario de Apache mediante `sudo -u www-data php /var/www/campus-la-mar/backend/test_pdo.php` y confirma el resultado **`CONEXION PDO CORRECTA`**.
+- **Resultado probado:** PHP, ejecutado como `www-data`, puede leer la configuración protegida y establecer una conexión PDO autenticada con MySQL en `campus_la_mar`; la consulta inocua `SELECT 1` devuelve el resultado esperado.
+- No se han consultado tablas de negocio ni datos personales, ni se ha modificado el esquema o los registros de la base de datos. La contraseña no se ha compartido ni incorporado al repositorio.
+- **Límite:** la prueba se ha realizado desde PHP CLI bajo `www-data`; todavía no se ha probado una petición HTTP real ni se ha implementado el punto de entrada definitivo del backend.
+- **Estado:** configuración privada protegida y conexión PDO probada correctamente. El archivo `test_pdo.php` sigue siendo temporal y debe eliminarse tras cerrar la comprobación.
+- **Siguiente paso:** eliminar el script temporal y, después, diseñar el punto de entrada seguro y el mecanismo de comunicación frontend/backend antes de implementar endpoints funcionales.
