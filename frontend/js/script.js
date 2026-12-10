@@ -1,7 +1,7 @@
 const loginForm = document.getElementById('loginForm');
 
 if (loginForm) {
-    loginForm.addEventListener('submit', function (event) {
+    loginForm.addEventListener('submit', function(event) {
         event.preventDefault();
 
         const email = document.getElementById('email').value.trim();
@@ -24,3 +24,18 @@ if (loginForm) {
         message.style.color = 'green';
     });
 }
+
+fetch('/api.php')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Error HTTP: ' + response.status);
+        }
+
+        return response.json();
+    })
+    .then(data => {
+        console.log('Respuesta del backend:', data);
+    })
+    .catch(error => {
+        console.error('Error al conectar con el backend:', error);
+    });
