@@ -74,7 +74,6 @@ La sesión se almacena en el servidor. El navegador conserva únicamente la cook
 | 400 | JSON o datos de entrada no válidos. |
 | 401 | No se ha podido autenticar al usuario. |
 | 405 | Se ha utilizado un método distinto de POST. |
-| 426 | Se requiere HTTPS para iniciar sesión desde una conexión externa. |
 | 500 | Error interno del servidor; el detalle se registra en el log de PHP. |
 
 ## 9. Seguridad y límites actuales
@@ -84,7 +83,9 @@ La sesión se almacena en el servidor. El navegador conserva únicamente la cook
 - No se permite el acceso a cuentas que no estén activas.
 - El identificador de sesión se regenera tras autenticar.
 - La cookie utiliza `HttpOnly`, `SameSite=Lax` y `Secure` bajo HTTPS.
-- El inicio de sesión externo se bloquea por HTTP. La URL pública conocida del proyecto utiliza actualmente HTTP, por lo que será necesario configurar HTTPS antes de utilizar credenciales desde el navegador.
+- Actualmente se permite iniciar sesión por HTTP para facilitar las pruebas del proyecto mientras se utiliza una IP pública dinámica y no se dispone de dominio ni Elastic IP. HTTP no cifra el correo, la contraseña ni la cookie de sesión durante el tránsito; esta decisión es temporal y no es adecuada para producción ni para introducir credenciales personales o reutilizadas.
+- La cookie conserva HttpOnly y SameSite=Lax; el atributo Secure se activa cuando la conexión usa HTTPS. Al utilizar HTTP, la cookie no puede marcarse como Secure, por lo que queda expuesta a interceptación en redes no confiables.
+- Antes de publicar el sistema o utilizar cuentas reales, será obligatorio habilitar HTTPS y volver a activar la exigencia de conexión segura en el controlador.
 - No se ha implementado todavía limitación de intentos, recuperación de contraseña, cierre de sesión, caducidad por inactividad, página privada ni autorización efectiva por rol.
 - No se deben habilitar operaciones de administración de cursos hasta que las rutas comprueben los permisos en el servidor.
 
@@ -94,8 +95,8 @@ La sesión se almacena en el servidor. El navegador conserva únicamente la cook
 2. Probar que GET sobre la acción `login` devuelve HTTP 405.
 3. Probar desde el propio servidor que un correo inexistente o un hash de prueba inválido devuelve HTTP 401.
 4. Probar que una cuenta pendiente no puede crear una sesión.
-5. Configurar HTTPS y comprobar que la petición desde el navegador deja de recibir HTTP 426.
-6. Establecer un hash real para una cuenta de prueba mediante un procedimiento seguro y verificar un inicio de sesión correcto.
-7. Confirmar que la cookie de sesión se crea con los atributos esperados y que la sesión persiste entre peticiones.
+5. Establecer un hash real para una cuenta de prueba mediante un procedimiento seguro y verificar un inicio de sesión correcto por HTTP solo con credenciales desechables.
+6. Confirmar que la cookie de sesión se crea con los atributos disponibles en HTTP y que la sesión persiste entre peticiones.
+7. Antes de producción, configurar HTTPS, volver a exigir conexión segura y comprobar los atributos Secure de la cookie.
 
-**Estado actual:** autenticación básica implementada en el código de GitHub `main` y revisada estáticamente. Todavía no está desplegada ni probada en AWS. No se han modificado datos ni estructura de MySQL.
+**Estado actual:** autenticación básica implementada en GitHub `main`. El requisito HTTPS se ha retirado temporalmente para permitir pruebas por HTTP; el cambio aún debe desplegarse en AWS y comprobarse. No se han modificado datos ni estructura de MySQL.
