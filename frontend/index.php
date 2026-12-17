@@ -22,21 +22,8 @@ $pageTitle = "Campus La Mar";
             <h2>NUESTRA OFERTA FORMATIVA</h2>
             <p>Descubre las oportunidades de formación de Campus La Mar.</p>
 
-            <div class="course-grid">
-                <article class="course-card">
-                    <h3>Desarrollo Web</h3>
-                    <p>Aprende a crear aplicaciones y páginas web modernas.</p>
-                </article>
-
-                <article class="course-card">
-                    <h3>Administración de Sistemas</h3>
-                    <p>Conoce la gestión y administración de sistemas informáticos.</p>
-                </article>
-
-                <article class="course-card">
-                    <h3>Formación Profesional</h3>
-                    <p>Desarrolla tus habilidades y prepárate para el futuro.</p>
-                </article>
+            <div class="course-grid" id="courseGrid">
+                <p>Cargando cursos...</p>
             </div>
         </section>
 
