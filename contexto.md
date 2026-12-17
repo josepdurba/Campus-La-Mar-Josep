@@ -1169,3 +1169,26 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Decisión de seguridad propuesta:** antes de crear endpoints para dar de alta o modificar cursos, implementar autenticación real en el servidor y autorización de las operaciones administrativas. Las comprobaciones de permisos nunca deben depender únicamente del JavaScript o de ocultar botones.
 - **Siguiente paso propuesto:** diseñar e implementar el inicio de sesión de forma incremental, verificando contraseñas con `password_verify`, exigiendo que la cuenta esté activa y estableciendo una sesión segura en servidor. La autorización por rol se abordará antes de habilitar operaciones administrativas.
 - **Estado:** revisión estática completada; no se modifica código ni base de datos en esta revisión. La implementación de autenticación queda como siguiente bloque propuesto.
+
+
+## 57. Implementación inicial del inicio de sesión
+
+### 2026-12-17 — Autenticación mediante PHP, PDO y sesiones
+
+- Se implementa en GitHub `main` una primera versión del inicio de sesión real. Los cambios se guardan en los siguientes archivos:
+  - `backend/config/Session.php`: configuración de cookies de sesión (`HttpOnly`, `SameSite=Lax`, `Secure` cuando HTTPS), uso exclusivo de cookies, modo estricto e inicio de sesión PHP.
+  - `backend/repositories/UsuarioRepository.php`: búsqueda de usuario por correo con consulta PDO preparada y consulta de roles mediante `usuario_rol` y `roles`.
+  - `backend/controllers/LoginController.php`: validación de datos, comprobación de contraseña mediante `password_verify`, exigencia de estado `activo`, consulta de roles y creación de sesión con regeneración del identificador.
+  - `backend/index.php`: nueva acción `login`, limitada a POST, con recepción de JSON y respuestas HTTP.
+  - `frontend/login.php`: formulario con validación HTML, autocompletado semántico y zona de mensajes accesible.
+  - `frontend/js/script.js`: envío asíncrono al endpoint de login, bloqueo temporal del botón y presentación del resultado; se conserva la carga dinámica de cursos y la consulta de estado.
+  - `docs/03-diseño/funcionamiento-autenticacion.md`: explicación detallada del flujo, responsabilidades, contraseñas, estados, roles, sesiones, respuestas HTTP, seguridad y pruebas pendientes.
+- Se utiliza `password_verify()`; no se comparan contraseñas en texto plano ni se generan credenciales ficticias.
+- Solo las cuentas con estado `activo` pueden crear una sesión. Los roles recuperados se guardan en la sesión para futuras comprobaciones, pero todavía no se han implementado rutas protegidas ni autorización efectiva por rol.
+- El identificador de sesión se regenera tras autenticar correctamente. La cookie se configura con `HttpOnly`, `SameSite=Lax` y `Secure` cuando la conexión usa HTTPS.
+- **Protección HTTPS:** el controlador rechaza el inicio de sesión desde conexiones externas que no sean HTTPS (HTTP 426). Se permite loopback (`127.0.0.1` o `::1`) para pruebas locales desde el propio servidor. La URL pública conocida del proyecto usa HTTP, por lo que habrá que configurar HTTPS antes de poder iniciar sesión desde un navegador externo.
+- **Limitación de datos:** los hashes actuales de las cuentas de prueba son marcadores no válidos. No se modifican usuarios ni contraseñas en MySQL. No es posible probar un inicio de sesión correcto hasta disponer de una cuenta de prueba con un hash real generado mediante PHP.
+- No se ha desplegado ningún archivo en AWS ni se ha ejecutado todavía `php -l`, pruebas HTTP o pruebas desde navegador. Los cambios están implementados y revisados estáticamente en GitHub `main`, no probados en ejecución.
+- No se modifica el esquema, los datos de MySQL, la configuración privada ni los permisos del servidor.
+- **Pendiente para retomar:** copiar los archivos al servidor WEB; ejecutar `php -l`; probar método no permitido y credenciales inválidas desde loopback; configurar HTTPS; establecer de forma segura un hash real para una cuenta de prueba; probar el acceso correcto y persistencia de sesión. Después se podrá implementar logout y autorización por rol.
+- **Estado:** código de autenticación inicial y documentación creados en GitHub `main`; despliegue y pruebas pendientes.
