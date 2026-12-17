@@ -1192,3 +1192,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica el esquema, los datos de MySQL, la configuración privada ni los permisos del servidor.
 - **Pendiente para retomar:** copiar los archivos al servidor WEB; ejecutar `php -l`; probar método no permitido y credenciales inválidas desde loopback; configurar HTTPS; establecer de forma segura un hash real para una cuenta de prueba; probar el acceso correcto y persistencia de sesión. Después se podrá implementar logout y autorización por rol.
 - **Estado:** código de autenticación inicial y documentación creados en GitHub `main`; despliegue y pruebas pendientes.
+
+## 58. Decisión temporal de permitir el inicio de sesión por HTTP
+
+### 2026-12-17 — Adaptación a la IP pública dinámica de AWS
+
+- Se confirma que el proyecto se está utilizando mediante una IP pública dinámica de AWS y que actualmente no se dispone de dominio propio ni de posibilidad de asignar una Elastic IP.
+- El usuario decide no contratar ni configurar una Elastic IP por ahora y solicita dejar el login preparado para funcionar sin HTTPS.
+- Se acuerda permitir temporalmente el inicio de sesión por HTTP para poder probar la funcionalidad desde el navegador, manteniendo las demás medidas implementadas: validación de entradas, consultas preparadas, verificación mediante password_verify, comprobación del estado activo, sesiones en servidor, regeneración del identificador y atributos de cookie disponibles.
+- Se elimina del controlador la condición que devolvía HTTP 426 cuando una petición externa no utilizaba HTTPS. La validación de método POST permanece en el enrutador.
+- Riesgo aceptado y documentado: HTTP no cifra las credenciales ni la cookie de sesión durante el tránsito. Las contraseñas generadas exclusivamente para pruebas reducen el impacto de reutilización, pero no evitan que puedan ser interceptadas. No deben utilizarse contraseñas personales ni credenciales reutilizadas, y no se considera apto para producción.
+- Cuando se habilite HTTPS en el futuro, deberá volver a exigirse una conexión segura en el controlador y comprobarse que la cookie de sesión incorpora Secure.
+- Se actualiza la documentación de funcionamiento de autenticación para reflejar esta decisión y sus límites.
+- No se modifica la base de datos, sus datos, la configuración de AWS ni los permisos del servidor.
+- Estado: cambio preparado en GitHub main; pendiente de copiar LoginController.php actualizado al servidor WEB, ejecutar php -l, probar el login desde el navegador con una cuenta de prueba cuyo hash sea válido y comprobar la persistencia de sesión. Las pruebas HTTP anteriores (GET 405 y POST 401 con credenciales ficticias) siguen siendo válidas para la versión desplegada antes de este cambio.
