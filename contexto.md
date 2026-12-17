@@ -1279,3 +1279,19 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - La contraseña y su hash no se muestran ni se incorporan a la documentación.
 - **Pendiente:** probar el inicio de sesión desde el formulario web con el correo y la contraseña de prueba, comprobar la respuesta de autenticación y verificar que la sesión se mantiene tras navegar o recargar.
 - **Estado:** cuenta creada y registro visible según confirmación del usuario; login correcto y persistencia de sesión pendientes.
+
+
+## 65. Prueba de autenticación correcta y revisión del comportamiento del formulario
+
+### 2026-12-17 — Prueba de login desde el navegador y pausa de la verificación de sesión
+
+- El usuario prueba desde el formulario web la cuenta de prueba creada para Campus La Mar, utilizando el correo acordado y la contraseña generada localmente.
+- El formulario muestra un mensaje indicando que la contraseña es correcta / que el inicio de sesión se ha realizado correctamente, pero permanece en la propia página de login.
+- Se revisa el contenido de GitHub `main` de `frontend/js/script.js`, `frontend/login.php` y `backend/controllers/LoginController.php`.
+- En el JavaScript, tras recibir una respuesta HTTP correcta con `data.status === 'success'`, se muestra un mensaje de éxito y se ejecuta `loginForm.reset()`. No existe ninguna redirección ni navegación a una página privada. Por tanto, permanecer en el formulario es el comportamiento programado actualmente y no demuestra por sí solo un fallo de autenticación.
+- El controlador, cuando las credenciales son válidas y la cuenta está activa, consulta los roles, inicia la sesión PHP, regenera el identificador con `session_regenerate_id(true)` y guarda los datos del usuario y sus roles en `$_SESSION['usuario']`.
+- El usuario decide dejar el trabajo aquí por hoy. No se realiza la comprobación propuesta en las herramientas de desarrollador para confirmar el código HTTP de la petición, la recepción de la cookie de sesión ni la persistencia de la sesión entre peticiones.
+- **Resultado conocido:** el formulario muestra el mensaje de éxito; el código revisado no redirige a otra página. La creación y persistencia efectiva de la sesión en el navegador todavía no se han verificado de extremo a extremo.
+- **No se modifica** código, configuración de AWS, esquema ni datos de MySQL durante esta última comprobación.
+- **Pendiente para retomar:** revisar en Network la respuesta de `api.php?accion=login` (esperada HTTP 200 en el caso correcto), comprobar en la respuesta la cabecera de cookie de sesión y verificar que el navegador la conserva y la envía en una petición posterior. Después se podrá decidir e implementar el destino tras el login y las comprobaciones de autorización que correspondan.
+- **Estado:** autenticación básica implementada; credenciales de la cuenta de prueba aceptadas por el formulario según el mensaje mostrado; redirección no implementada; persistencia de sesión pendiente de prueba.
