@@ -1105,3 +1105,20 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Importante: este cambio se ha guardado en GitHub como copia documental para facilitar su traslado al servidor WEB. No se ha aplicado todavía en AWS ni se ha probado en navegador.
 - Siguiente paso: trasladar el contenido actualizado de frontend/index.php al servidor WEB y añadir en frontend/js/script.js la petición fetch('/api.php?accion=cursos'), conservando la validación del login y la petición existente de estado. Después comprobar la carga de las tarjetas en el navegador.
 - Estado: contenedor preparado y verificado en GitHub main; despliegue en AWS, integración JavaScript y prueba visual pendientes.
+
+
+## 53. Integración JavaScript para mostrar los cursos de la API
+
+### 2026-12-17 — Preparación de la carga dinámica de cursos
+
+- Se revisa la versión vigente de `frontend/js/script.js` en GitHub `main`. El archivo conservaba la validación del formulario de login y la petición de prueba `fetch('/api.php?accion=estado')`, pero todavía no consultaba el catálogo de cursos.
+- Se actualiza `frontend/js/script.js` para detectar el contenedor `courseGrid` y solicitar `/api.php?accion=cursos`.
+- Si la respuesta HTTP no es correcta o el JSON no indica `status: success`, se muestra un mensaje de error y se registra el detalle en la consola.
+- Si la consulta devuelve cursos, se crean tarjetas HTML con el nombre, la descripción, la modalidad y la duración. Los textos recibidos se insertan mediante `textContent`.
+- Si la colección está vacía, se muestra «Actualmente no hay cursos disponibles».
+- Se conserva sin cambios la validación existente del formulario de login y la petición independiente a la acción `estado`.
+- El archivo actualizado se vuelve a consultar en GitHub y se verifica que contiene el bloque de carga dinámica. SHA del contenido verificado: `b3464715ff5889819bdf07c742f488d91fd933c9`.
+- **Importante:** el cambio está preparado y guardado en GitHub `main`, pero todavía no se ha confirmado que el usuario haya copiado esta nueva versión al servidor WEB ni que la página se haya probado en navegador. La copia que el usuario había trasladado antes de esta actualización podría ser la versión anterior.
+- No se modifica la base de datos ni el backend.
+- **Siguiente paso:** copiar la versión actualizada de `frontend/js/script.js` desde GitHub al servidor WEB, recargar la página principal con Ctrl+F5 y comprobar que aparecen los tres cursos devueltos por la API.
+- **Estado:** integración JavaScript preparada y verificada estáticamente en GitHub; despliegue de esta versión y prueba visual pendientes.
