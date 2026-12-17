@@ -1001,3 +1001,27 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - El usuario aclara que los diarios semanales deben recoger únicamente actividad relacionada con el desarrollo y contenido del proyecto: funcionalidades, decisiones técnicas/funcionales, archivos del proyecto, pruebas, incidencias de la aplicación y tareas pendientes.
 - Se excluyen operaciones de gestión del repositorio y flujo Git (ramas, merges, PR, commits, sincronización y SourceTree), salvo que una incidencia Git afecte directamente al estado o entrega de los archivos del proyecto y sea imprescindible dejar constancia.
 - Las operaciones Git se tratarán en la conversación, pero no se incorporarán al diario semanal.
+
+
+## 47. Inicio de la semana 15 y continuación de la estructura del backend
+
+### 2026-12-17 — Revisión del estado y definición del siguiente bloque de trabajo
+
+- Se inicia el seguimiento de la semana 15 del proyecto (periodo natural del 14 al 20 de diciembre de 2026).
+- Se revisa el estado actual de la planificación general y se contrasta con los archivos del backend versionados en GitHub `main`.
+- Archivos revisados:
+  - `backend/index.php`: punto de entrada actual; establece el tipo de contenido JSON, carga `EstadoController.php`, lee el parámetro GET `accion` y resuelve la acción `estado` mediante un `switch`. Las acciones desconocidas devuelven HTTP 404.
+  - `backend/controllers/EstadoController.php`: contiene `obtenerEstado()`, que devuelve un array asociativo con el estado y mensaje de la API.
+  - `backend/config/Database.php`: proporciona una conexión PDO reutilizable mediante `Database::connect()`, cargando la configuración privada del servidor.
+  - `docs/04-planificacion/planificacion.md`: planificación de 28 sesiones, considerada orientativa y adaptable al avance real.
+- Se confirma que el enrutador todavía no utiliza PDO ni ejecuta operaciones de negocio. La comunicación frontend/API para la acción `estado` ya fue probada en la sesión anterior.
+- Se acuerda continuar primero con el diseño y comprensión de las responsabilidades del backend, sin crear archivos ni modificar código hasta entender el flujo:
+  1. Punto de entrada y enrutamiento en `backend/index.php`.
+  2. Responsabilidades de los controladores.
+  3. Acceso a datos mediante repositorios, separados de los controladores.
+  4. Uso de la conexión PDO proporcionada por `Database.php`.
+  5. Formato común de respuestas JSON y tratamiento de errores.
+  6. Validación de métodos HTTP y de los datos recibidos.
+- El siguiente paso didáctico será analizar el recorrido de una petición y las responsabilidades de cada capa antes de implementar una operación real de lectura.
+- No se modifica código, configuración de AWS ni base de datos en esta sesión de planificación.
+- **Estado:** estructura actual revisada estáticamente; plan de continuación acordado; implementación de operaciones reales, validaciones y manejo común de errores pendientes.
