@@ -1246,3 +1246,14 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Pendiente:** consultar los nombres e identificadores de roles existentes y comprobar si ya existe un usuario de prueba adecuado, evitando duplicar emails o documentos. No se han modificado datos ni esquema.
 - Cualquier INSERT o UPDATE requerirá autorización explícita del usuario.
 - **Estado:** estructuras de `usuarios`, `roles` y `usuario_rol` revisadas; consulta de registros y preparación de cuenta pendientes.
+
+
+## 62. Definición de la cuenta de prueba de alumno
+
+### 2026-12-17 — Datos acordados para la cuenta de pruebas
+
+- Se acuerda crear una cuenta nueva de pruebas con nombre `Alumno`, apellidos `Prueba`, email `alumno.prueba@campuslamar.es` y documento ficticio `TEST-CAMPUS-001`.
+- La cuenta tendrá estado `activo` y se le asignará el rol existente `alumno` (ID 3).
+- La contraseña no se solicitará ni se compartirá por chat. Se generará en el servidor y se almacenará exclusivamente como hash mediante `password_hash()`.
+- Antes de insertar, queda pendiente comprobar que el email y el documento no estén ya registrados.
+- **Estado:** datos de la cuenta definidos; todavía no se ha modificado la base de datos. La inserción y asignación del rol se realizarán después de comprobar duplicados.
