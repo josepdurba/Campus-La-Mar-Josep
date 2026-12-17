@@ -1025,3 +1025,27 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - El siguiente paso didáctico será analizar el recorrido de una petición y las responsabilidades de cada capa antes de implementar una operación real de lectura.
 - No se modifica código, configuración de AWS ni base de datos en esta sesión de planificación.
 - **Estado:** estructura actual revisada estáticamente; plan de continuación acordado; implementación de operaciones reales, validaciones y manejo común de errores pendientes.
+
+
+## 48. Primera operación real de consulta de cursos
+
+### 2026-12-17 — Implementación inicial del endpoint de cursos
+
+- Se prioriza avanzar con una funcionalidad visible y segura frente a exponer datos personales de usuarios sin autenticación.
+- Se descarta como primer endpoint una consulta pública de usuarios, porque incluiría datos personales y el backend todavía no dispone de autenticación ni autorización.
+- Se elige como primera operación real la consulta pública de cursos cuyo estado sea `abierto`.
+- Se revisa `database/01_creacion.sql` y se confirma que `cursos` dispone de los campos utilizados por la consulta: `id`, `codigo`, `nombre`, `descripcion`, `duracion_horas`, `modalidad`, `fecha_inicio`, `fecha_fin`, `plazas_maximas`, `edad_minima`, `asignatura`, `idioma` y `estado`. El campo `estado` contempla el valor `abierto`.
+- Se crean en GitHub `main`:
+  - `backend/repositories/CursoRepository.php`: obtiene los cursos abiertos mediante una consulta preparada PDO y los ordena por fecha de inicio y nombre.
+  - `backend/controllers/CursoController.php`: coordina la consulta, devuelve una respuesta estructurada y registra internamente los errores sin exponer detalles de conexión al cliente.
+- Se actualiza `backend/index.php`:
+  - Carga `CursoController.php`.
+  - Añade la acción `cursos`.
+  - Limita esta acción al método HTTP GET y responde HTTP 405 para otros métodos, indicando `Allow: GET`.
+  - Devuelve HTTP 200 con los cursos o HTTP 500 con un mensaje genérico si falla la operación.
+  - Mantiene la acción `estado` y la respuesta 404 para acciones desconocidas.
+- Se vuelve a leer desde GitHub `main` el enrutador, el controlador y el repositorio. Los tres archivos existen y contienen el código esperado.
+- **Límite importante:** estos cambios están guardados en GitHub, pero todavía no se han aplicado al servidor AWS ni se han ejecutado pruebas PHP/HTTP contra MySQL. No se debe considerar el endpoint probado ni desplegado.
+- No se modifica la base de datos, no se consultan datos reales y no se exponen datos personales.
+- **Siguiente paso:** trasladar los tres archivos al servidor WEB, ejecutar `php -l` sobre ellos y probar `/api.php?accion=cursos` mediante HTTP. Después, integrar la respuesta en la sección de oferta formativa del frontend.
+- **Estado:** implementación inicial guardada y verificada estáticamente en GitHub `main`; despliegue en AWS, pruebas de conexión/consulta y presentación en frontend pendientes.
