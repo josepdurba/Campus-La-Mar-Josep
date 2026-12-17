@@ -7,14 +7,6 @@ class LoginController
 {
     public function iniciarSesion($email, $password)
     {
-        if (!$this->conexionSegura()) {
-            return [
-                'http_code' => 426,
-                'status' => 'error',
-                'message' => 'Por seguridad, el inicio de sesión requiere una conexión HTTPS.'
-            ];
-        }
-
         if (!is_string($email) || !is_string($password)) {
             return [
                 'http_code' => 400,
@@ -89,11 +81,4 @@ class LoginController
         }
     }
 
-    private function conexionSegura()
-    {
-        $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-        $ipLocal = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
-
-        return $https || $ipLocal;
-    }
 }
