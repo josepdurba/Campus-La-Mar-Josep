@@ -1135,3 +1135,21 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Estado:** endpoint de cursos probado mediante GET y rechazo de POST; integración frontend/API/BD desplegada y comprobada visualmente en navegador.
 - **Siguiente paso:** continuar con la siguiente funcionalidad del proyecto, manteniendo pendiente la documentación de cierre semanal y las pruebas adicionales de estados de error/vacío.
 
+
+
+## 55. Cierre de tareas de consulta pública de cursos e integración comprobada
+
+### 2026-12-17 — Revisión de issues y cierre de tareas completadas
+
+- El usuario confirma que la página principal muestra correctamente los tres cursos cargados desde la API. Se considera probada la integración normal de extremo a extremo entre navegador, frontend JavaScript, API PHP, repositorio PDO y MySQL.
+- Se revisan las issues abiertas relacionadas directamente con la consulta de cursos:
+  - **#2 — Diseñar la página de consulta de cursos:** cerrada como completada. La página principal ya presenta la oferta formativa.
+  - **#3 — Mostrar información de los cursos:** cerrada como completada. Las tarjetas muestran nombre, descripción, modalidad y duración.
+  - **#4 — Permitir consulta sin iniciar sesión:** cerrada como completada. La consulta pública del catálogo no exige autenticación.
+  - **#51 — Consultar información de los cursos:** cerrada como completada. El endpoint accion=cursos obtiene los cursos abiertos y la página los muestra dinámicamente.
+- Las cuatro issues se han actualizado en GitHub con estado closed y motivo completed.
+- Se mantiene abierta **#1 — RF01 Consultar la oferta formativa**, al ser el requisito funcional general. Su cierre se pospone hasta completar y validar el alcance global de la oferta formativa, no solo la consulta básica ya implementada.
+- No se cierran las tareas de gestión/creación/modificación de cursos ni otras funcionalidades que aún no se han desarrollado.
+- **Pruebas que respaldan los cierres:** petición GET con HTTP 200 y tres cursos; petición POST rechazada con HTTP 405; comprobación visual en navegador de las tres tarjetas tras actualizar la página.
+- **Limitaciones de la validación:** no se han probado todavía visualmente el catálogo vacío, los errores de red/API, otros navegadores ni tamaños de pantalla distintos.
+- **Estado:** issues #2, #3, #4 y #51 cerradas; issue #1 y las funcionalidades restantes continúan abiertas.
