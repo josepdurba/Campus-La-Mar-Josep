@@ -1065,3 +1065,18 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica la base de datos ni su configuración.
 - **Siguiente paso:** probar desde el servidor WEB `curl -i "http://localhost/api.php?accion=cursos"`, comprobar el código HTTP y el JSON devuelto, y después probar que POST responde HTTP 405. Si la consulta funciona, integrar los cursos en el frontend.
 - **Estado:** archivos trasladados a AWS por el usuario y sintaxis PHP comprobada; funcionamiento de la consulta y pruebas HTTP pendientes.
+
+
+## 50. Primera consulta real a MySQL verificada mediante HTTP
+
+### 2026-12-17 — Endpoint público de cursos funcionando
+
+- El usuario ejecuta desde el servidor WEB la petición `curl -i "http://localhost/api.php?accion=cursos"`.
+- **Respuesta HTTP comprobada:** `200 OK`, servidor Apache 2.4.66 y tipo de contenido `application/json; charset=utf-8`.
+- El cuerpo JSON devuelve `{"status":"success","data":[...]}` con **tres cursos**.
+- Los registros corresponden a cursos de la tabla `cursos` cuyo estado es `abierto` e incluyen los campos seleccionados por el repositorio.
+- **Resultado:** queda comprobado el recorrido completo: petición HTTP → puente público `frontend/api.php` → enrutador `backend/index.php` → `CursoController` → `CursoRepository` → PDO → MySQL → respuesta JSON.
+- La prueba confirma que PDO funciona durante una petición atendida por Apache y que la consulta preparada se ejecuta correctamente.
+- No se modifica la base de datos ni se alteran registros.
+- **Pendiente:** probar el rechazo de métodos distintos de GET (esperado HTTP 405) y después integrar la lista de cursos en la página principal, sustituyendo las tarjetas estáticas.
+- **Estado:** consulta de cursos abiertos implementada, desplegada y probada satisfactoriamente mediante HTTP contra MySQL.
