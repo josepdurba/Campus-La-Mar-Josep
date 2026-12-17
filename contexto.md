@@ -1153,3 +1153,19 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Pruebas que respaldan los cierres:** petición GET con HTTP 200 y tres cursos; petición POST rechazada con HTTP 405; comprobación visual en navegador de las tres tarjetas tras actualizar la página.
 - **Limitaciones de la validación:** no se han probado todavía visualmente el catálogo vacío, los errores de red/API, otros navegadores ni tamaños de pantalla distintos.
 - **Estado:** issues #2, #3, #4 y #51 cerradas; issue #1 y las funcionalidades restantes continúan abiertas.
+
+
+## 56. Revisión de la siguiente fase: gestión segura de cursos
+
+### 2026-12-17 — Comprobación de dependencias antes de implementar operaciones administrativas
+
+- Se revisan las issues abiertas de gestión de cursos (#5 a #9). Todas continúan pendientes: requisito general de gestión, creación, modificación, información y plazas.
+- Se revisa en GitHub `main` el estado del backend y del formulario de acceso.
+- `backend/index.php` solo dispone de las acciones `estado` y `cursos`. La acción `cursos` es una consulta GET pública; no existen todavía operaciones de escritura.
+- `CursoController` y `CursoRepository` implementan únicamente la lectura de cursos abiertos. No hay métodos de creación ni actualización.
+- `frontend/login.php` contiene el formulario de acceso, pero `frontend/js/script.js` únicamente valida que se hayan introducido email y contraseña y muestra que la autenticación no está disponible. No existe autenticación real.
+- El esquema de referencia `database/01_creacion.sql` contempla `usuarios.password_hash`, el estado de usuario y la relación `usuario_rol` con `roles`. No se modifica la base de datos.
+- Los hashes de los usuarios de prueba están identificados como marcadores no válidos; por tanto, no deben utilizarse como credenciales reales ni permiten validar un inicio de sesión satisfactorio.
+- **Decisión de seguridad propuesta:** antes de crear endpoints para dar de alta o modificar cursos, implementar autenticación real en el servidor y autorización de las operaciones administrativas. Las comprobaciones de permisos nunca deben depender únicamente del JavaScript o de ocultar botones.
+- **Siguiente paso propuesto:** diseñar e implementar el inicio de sesión de forma incremental, verificando contraseñas con `password_verify`, exigiendo que la cuenta esté activa y estableciendo una sesión segura en servidor. La autorización por rol se abordará antes de habilitar operaciones administrativas.
+- **Estado:** revisión estática completada; no se modifica código ni base de datos en esta revisión. La implementación de autenticación queda como siguiente bloque propuesto.
