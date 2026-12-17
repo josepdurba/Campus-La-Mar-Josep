@@ -1049,3 +1049,19 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica la base de datos, no se consultan datos reales y no se exponen datos personales.
 - **Siguiente paso:** trasladar los tres archivos al servidor WEB, ejecutar `php -l` sobre ellos y probar `/api.php?accion=cursos` mediante HTTP. Después, integrar la respuesta en la sección de oferta formativa del frontend.
 - **Estado:** implementación inicial guardada y verificada estáticamente en GitHub `main`; despliegue en AWS, pruebas de conexión/consulta y presentación en frontend pendientes.
+
+
+## 49. Despliegue inicial del endpoint de cursos y validación de sintaxis
+
+### 2026-12-17 — Archivos trasladados al servidor WEB
+
+- El usuario confirma que los tres archivos nuevos/actualizados en GitHub ya se han trasladado al servidor WEB:
+  - `/var/www/campus-la-mar/backend/repositories/CursoRepository.php`.
+  - `/var/www/campus-la-mar/backend/controllers/CursoController.php`.
+  - `/var/www/campus-la-mar/backend/index.php`.
+- El usuario ejecuta en el servidor WEB `php -l` sobre los tres archivos y confirma que ninguno presenta errores de sintaxis.
+- **Resultado verificado:** los tres archivos superan la comprobación sintáctica de PHP.
+- **Límite:** esta comprobación no demuestra todavía que la consulta PDO funcione, que la conexión con MySQL se establezca durante la petición ni que el endpoint devuelva cursos. No se ha comunicado aún ninguna prueba HTTP del endpoint.
+- No se modifica la base de datos ni su configuración.
+- **Siguiente paso:** probar desde el servidor WEB `curl -i "http://localhost/api.php?accion=cursos"`, comprobar el código HTTP y el JSON devuelto, y después probar que POST responde HTTP 405. Si la consulta funciona, integrar los cursos en el frontend.
+- **Estado:** archivos trasladados a AWS por el usuario y sintaxis PHP comprobada; funcionamiento de la consulta y pruebas HTTP pendientes.
