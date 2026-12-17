@@ -1268,3 +1268,14 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - La contraseña se incorporó como hash generado localmente con PHP; no se ha compartido ni documentado el hash o la contraseña.
 - **Pendiente:** verificar mediante SELECT que el usuario existe y que la relación con el rol es correcta. Después probar el inicio de sesión desde el navegador y comprobar la sesión.
 - **Estado:** inserción confirmada por el usuario; verificación de registros y prueba de autenticación pendientes.
+
+
+## 64. Verificación de la cuenta de prueba
+
+### 2026-12-17 — Registro de alumno visible en MySQL
+
+- Tras ejecutar la inserción transaccional, el usuario realiza la consulta de comprobación en MySQL Workbench y confirma que la cuenta de prueba aparece en los resultados.
+- Queda verificada la existencia del registro de usuario en la tabla consultada.
+- La contraseña y su hash no se muestran ni se incorporan a la documentación.
+- **Pendiente:** probar el inicio de sesión desde el formulario web con el correo y la contraseña de prueba, comprobar la respuesta de autenticación y verificar que la sesión se mantiene tras navegar o recargar.
+- **Estado:** cuenta creada y registro visible según confirmación del usuario; login correcto y persistencia de sesión pendientes.
