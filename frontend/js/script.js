@@ -1,27 +1,63 @@
 const loginForm = document.getElementById('loginForm');
 
 if (loginForm) {
-    loginForm.addEventListener('submit', function(event) {
+    loginForm.addEventListener('submit', async function(event) {
         event.preventDefault();
 
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
         const message = document.getElementById('loginMessage');
+        const submitButton = loginForm.querySelector('button[type="submit"]');
 
-        if (!email || !password) {
-            message.textContent = 'Todos los campos son obligatorios.';
-            message.style.color = 'red';
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        message.textContent = '';
+        message.style.color = 'red';
+
+        if (!emailInput.checkValidity()) {
+            message.textContent = 'Introduce un correo electrónico válido.';
+            emailInput.focus();
             return;
         }
 
-        if (password.length < 6) {
-            message.textContent = 'La contraseña debe tener al menos 6 caracteres.';
-            message.style.color = 'red';
+        if (!password) {
+            message.textContent = 'Introduce tu contraseña.';
+            passwordInput.focus();
             return;
         }
 
-        message.textContent = 'Validación correcta. La autenticación no está disponible.';
-        message.style.color = 'green';
+        submitButton.disabled = true;
+        submitButton.textContent = 'Comprobando...';
+
+        try {
+            const response = await fetch('/api.php?accion=login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.status !== 'success') {
+                throw new Error(data.message || 'No se ha podido iniciar sesión.');
+            }
+
+            message.style.color = 'green';
+            message.textContent = 'Sesión iniciada correctamente. Bienvenido/a, ' + data.data.nombre + '.';
+            loginForm.reset();
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Iniciar sesión';
+        }
     });
 }
 
