@@ -25,6 +25,55 @@ if (loginForm) {
     });
 }
 
+const courseGrid = document.getElementById('courseGrid');
+
+if (courseGrid) {
+    fetch('/api.php?accion=cursos')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error HTTP: ' + response.status);
+            }
+
+            return response.json();
+        })
+        .then(data => {
+            if (data.status !== 'success') {
+                throw new Error(data.message || 'No se han podido cargar los cursos');
+            }
+
+            courseGrid.innerHTML = '';
+
+            if (data.data.length === 0) {
+                courseGrid.textContent = 'Actualmente no hay cursos disponibles.';
+                return;
+            }
+
+            data.data.forEach(curso => {
+                const card = document.createElement('article');
+                card.className = 'course-card';
+
+                const title = document.createElement('h3');
+                title.textContent = curso.nombre;
+
+                const description = document.createElement('p');
+                description.textContent = curso.descripcion || 'Sin descripción disponible.';
+
+                const details = document.createElement('p');
+                details.textContent = `${curso.modalidad} · ${curso.duracion_horas} horas`;
+
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(details);
+
+                courseGrid.appendChild(card);
+            });
+        })
+        .catch(error => {
+            console.error('Error al cargar los cursos:', error);
+            courseGrid.textContent = 'No se han podido cargar los cursos.';
+        });
+}
+
 fetch('/api.php?accion=estado')
     .then(response => {
         if (!response.ok) {
