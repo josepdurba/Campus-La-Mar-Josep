@@ -17,16 +17,16 @@
             <h1>ACCESO AL CAMPUS</h1>
             <p>Introduce tus datos para continuar.</p>
 
-            <form id="loginForm" novalidate>
+            <form id="loginForm">
                 <label for="email">Correo electrónico</label>
-                <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" required>
+                <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" autocomplete="username" required>
 
                 <label for="password">Contraseña</label>
-                <input type="password" id="password" name="password" placeholder="Introduce tu contraseña" required>
+                <input type="password" id="password" name="password" placeholder="Introduce tu contraseña" autocomplete="current-password" required>
 
                 <button type="submit" class="btn">Iniciar sesión</button>
 
-                <p id="loginMessage"></p>
+                <p id="loginMessage" role="status" aria-live="polite"></p>
             </form>
         </div>
     </main>
