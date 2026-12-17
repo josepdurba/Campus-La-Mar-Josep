@@ -1233,3 +1233,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - **Pendiente:** inspeccionar las estructuras de `roles` y `usuario_rol` y revisar los registros de roles disponibles antes de decidir la asignación. Después se podrá preparar el hash y, con autorización explícita, crear o actualizar la cuenta de prueba.
 - No se han compartido ni solicitado contraseñas o datos reales de personas.
 - **Estado:** estructura de `usuarios` revisada; estructura de roles y modificación de datos pendientes.
+
+
+## 61. Revisión de las tablas de roles y relación usuario-rol
+
+### 2026-12-17 — Inspección de estructura de roles
+
+- El usuario facilita los resultados de `DESCRIBE roles` y `DESCRIBE usuario_rol`.
+- `roles` contiene `id` como clave primaria autoincremental y `nombre` como campo obligatorio único (`VARCHAR(30)`).
+- `usuario_rol` contiene `usuario_id` y `rol_id`, ambos obligatorios y formando una clave primaria compuesta. La tabla representa la asignación de uno o varios roles a cada usuario.
+- Junto con la revisión previa de `usuarios`, queda identificada la estructura necesaria para preparar una cuenta de prueba y relacionarla con un rol existente.
+- **Pendiente:** consultar los nombres e identificadores de roles existentes y comprobar si ya existe un usuario de prueba adecuado, evitando duplicar emails o documentos. No se han modificado datos ni esquema.
+- Cualquier INSERT o UPDATE requerirá autorización explícita del usuario.
+- **Estado:** estructuras de `usuarios`, `roles` y `usuario_rol` revisadas; consulta de registros y preparación de cuenta pendientes.
