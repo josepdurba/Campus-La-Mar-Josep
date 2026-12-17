@@ -1080,3 +1080,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica la base de datos ni se alteran registros.
 - **Pendiente:** probar el rechazo de métodos distintos de GET (esperado HTTP 405) y después integrar la lista de cursos en la página principal, sustituyendo las tarjetas estáticas.
 - **Estado:** consulta de cursos abiertos implementada, desplegada y probada satisfactoriamente mediante HTTP contra MySQL.
+
+
+## 51. Validación del método HTTP del endpoint de cursos
+
+### 2026-12-17 — Rechazo de peticiones POST
+
+- El usuario ejecuta desde el servidor WEB `curl -i -X POST "http://localhost/api.php?accion=cursos"`.
+- La respuesta recibida es **«Metodo no permitido»**, correspondiente al control de método implementado para la acción `cursos`.
+- **Resultado:** queda comprobado que la operación de consulta de cursos rechaza métodos distintos de GET. La prueba GET anterior ya había confirmado HTTP 200 y la devolución de tres cursos.
+- Con ambas pruebas queda verificado el comportamiento funcional esperado del endpoint para GET y POST.
+- No se modifica la base de datos ni se alteran registros.
+- **Siguiente paso:** integrar los cursos reales devueltos por la API en las tarjetas de oferta formativa de la página principal, sustituyendo el contenido estático.
+- **Estado:** endpoint de cursos desplegado y probado mediante GET y POST; integración en el frontend pendiente.
