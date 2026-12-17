@@ -1206,3 +1206,17 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - Se actualiza la documentación de funcionamiento de autenticación para reflejar esta decisión y sus límites.
 - No se modifica la base de datos, sus datos, la configuración de AWS ni los permisos del servidor.
 - Estado: cambio preparado en GitHub main; pendiente de copiar LoginController.php actualizado al servidor WEB, ejecutar php -l, probar el login desde el navegador con una cuenta de prueba cuyo hash sea válido y comprobar la persistencia de sesión. Las pruebas HTTP anteriores (GET 405 y POST 401 con credenciales ficticias) siguen siendo válidas para la versión desplegada antes de este cambio.
+
+
+## 59. Prueba del login por HTTP tras retirar el bloqueo HTTPS
+
+### 2026-12-17 — Comprobación desde el servidor WEB
+
+- El usuario confirma que `php -l` no detecta errores de sintaxis en `backend/controllers/LoginController.php`, después de copiar la versión actualizada al servidor WEB.
+- Se ejecuta desde el servidor WEB una petición POST local a `http://localhost/api.php?accion=login`, con correo y contraseña ficticios.
+- La API responde **HTTP 401 Unauthorized** y devuelve el mensaje genérico de credenciales no válidas.
+- **Resultado:** la petición ya no recibe HTTP 426 por utilizar HTTP. El endpoint procesa el login y rechaza las credenciales ficticias como se esperaba.
+- El HTTP 401 no demuestra un inicio de sesión correcto: los hashes de las cuentas de prueba siguen siendo marcadores ficticios y no permiten validar una contraseña real.
+- No se modifica la base de datos, sus datos, la configuración de AWS ni los permisos del servidor.
+- **Estado:** retirada del bloqueo HTTPS comprobada en loopback; sintaxis PHP comprobada; autenticación correcta y persistencia de sesión todavía pendientes.
+- **Siguiente paso:** revisar la estructura y los datos no sensibles necesarios para preparar una cuenta de prueba con un hash real. Antes de ejecutar cualquier INSERT o UPDATE en MySQL se solicitará autorización explícita. No se deben compartir contraseñas por el chat.
