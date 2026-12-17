@@ -3,6 +3,7 @@
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/controllers/EstadoController.php';
+require_once __DIR__ . '/controllers/CursoController.php';
 
 $accion = $_GET['accion'] ?? '';
 
@@ -12,7 +13,30 @@ switch ($accion) {
 
         http_response_code(200);
 
-        echo json_encode($controlador->obtenerEstado());
+        echo json_encode($controlador->obtenerEstado(), JSON_UNESCAPED_UNICODE);
+        break;
+
+    case 'cursos':
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            http_response_code(405);
+            header('Allow: GET');
+
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Metodo no permitido'
+            ], JSON_UNESCAPED_UNICODE);
+            break;
+        }
+
+        $controlador = new CursoController();
+
+        $resultado = $controlador->obtenerCursosDisponibles();
+
+        http_response_code($resultado['http_code']);
+
+        unset($resultado['http_code']);
+
+        echo json_encode($resultado, JSON_UNESCAPED_UNICODE);
         break;
 
     default:
@@ -21,6 +45,6 @@ switch ($accion) {
         echo json_encode([
             'status' => 'error',
             'message' => 'Accion no encontrada'
-        ]);
+        ], JSON_UNESCAPED_UNICODE);
         break;
 }
