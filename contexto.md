@@ -1220,3 +1220,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica la base de datos, sus datos, la configuración de AWS ni los permisos del servidor.
 - **Estado:** retirada del bloqueo HTTPS comprobada en loopback; sintaxis PHP comprobada; autenticación correcta y persistencia de sesión todavía pendientes.
 - **Siguiente paso:** revisar la estructura y los datos no sensibles necesarios para preparar una cuenta de prueba con un hash real. Antes de ejecutar cualquier INSERT o UPDATE en MySQL se solicitará autorización explícita. No se deben compartir contraseñas por el chat.
+
+
+## 60. Revisión de la estructura de usuarios para preparar una cuenta de prueba
+
+### 2026-12-17 — Inspección de la tabla usuarios
+
+- El usuario ejecuta `DESCRIBE usuarios` en MySQL Workbench y facilita la estructura de la tabla.
+- Se confirma que `id` es clave primaria autoincremental; `nombre`, `apellidos`, `documento_identidad`, `email`, `password_hash` y `estado` son campos obligatorios. `documento_identidad` y `email` tienen índices únicos.
+- `password_hash` es `VARCHAR(255)`, adecuado para almacenar hashes generados con `password_hash()` de PHP. El campo `estado` admite `pendiente`, `activo` y `rechazado`; el login requiere una cuenta activa.
+- La estructura permite preparar una cuenta de prueba sin modificar el esquema. Todavía no se ha insertado ni actualizado ningún registro.
+- **Pendiente:** inspeccionar las estructuras de `roles` y `usuario_rol` y revisar los registros de roles disponibles antes de decidir la asignación. Después se podrá preparar el hash y, con autorización explícita, crear o actualizar la cuenta de prueba.
+- No se han compartido ni solicitado contraseñas o datos reales de personas.
+- **Estado:** estructura de `usuarios` revisada; estructura de roles y modificación de datos pendientes.
