@@ -1093,3 +1093,15 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica la base de datos ni se alteran registros.
 - **Siguiente paso:** integrar los cursos reales devueltos por la API en las tarjetas de oferta formativa de la página principal, sustituyendo el contenido estático.
 - **Estado:** endpoint de cursos desplegado y probado mediante GET y POST; integración en el frontend pendiente.
+
+
+## 52. Preparación de la integración de cursos en la página principal
+
+### 2026-12-17 — Contenedor dinámico para la oferta formativa
+
+- Se actualiza frontend/index.php en GitHub main para preparar la sustitución de las tarjetas estáticas por los cursos obtenidos desde la API.
+- El contenedor de la cuadrícula pasa a tener el identificador courseGrid y muestra provisionalmente «Cargando cursos...».
+- Se conserva el resto de la página, incluidos los bloques de información, cabecera, pie y carga del JavaScript.
+- Importante: este cambio se ha guardado en GitHub como copia documental para facilitar su traslado al servidor WEB. No se ha aplicado todavía en AWS ni se ha probado en navegador.
+- Siguiente paso: trasladar el contenido actualizado de frontend/index.php al servidor WEB y añadir en frontend/js/script.js la petición fetch('/api.php?accion=cursos'), conservando la validación del login y la petición existente de estado. Después comprobar la carga de las tarjetas en el navegador.
+- Estado: contenedor preparado y verificado en GitHub main; despliegue en AWS, integración JavaScript y prueba visual pendientes.
