@@ -1257,3 +1257,14 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - La contraseña no se solicitará ni se compartirá por chat. Se generará en el servidor y se almacenará exclusivamente como hash mediante `password_hash()`.
 - Antes de insertar, queda pendiente comprobar que el email y el documento no estén ya registrados.
 - **Estado:** datos de la cuenta definidos; todavía no se ha modificado la base de datos. La inserción y asignación del rol se realizarán después de comprobar duplicados.
+
+
+## 63. Inserción de la cuenta de prueba de alumno
+
+### 2026-12-17 — Cuenta de prueba creada en MySQL
+
+- El usuario confirma que ha ejecutado el INSERT transaccional para crear la cuenta `Alumno Prueba` con email `alumno.prueba@campuslamar.es`, documento ficticio `TEST-CAMPUS-001` y estado `activo`.
+- También confirma la asignación del rol `alumno` (ID 3) mediante la tabla `usuario_rol`.
+- La contraseña se incorporó como hash generado localmente con PHP; no se ha compartido ni documentado el hash o la contraseña.
+- **Pendiente:** verificar mediante SELECT que el usuario existe y que la relación con el rol es correcta. Después probar el inicio de sesión desde el navegador y comprobar la sesión.
+- **Estado:** inserción confirmada por el usuario; verificación de registros y prueba de autenticación pendientes.
