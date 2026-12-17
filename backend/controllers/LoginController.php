@@ -51,7 +51,7 @@ class LoginController
                 return [
                     'http_code' => 401,
                     'status' => 'error',
-                    'message' => 'Correo electrónico o contraseña incorrectos, o cuenta no activa.'
+                    'message' => 'No se ha podido iniciar sesión. Comprueba tus credenciales o contacta con Secretaría.'
                 ];
             }
 
