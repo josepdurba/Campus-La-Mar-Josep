@@ -1122,3 +1122,16 @@ Añadir una nueva entrada al principio de esta sección cada vez que haya una se
 - No se modifica la base de datos ni el backend.
 - **Siguiente paso:** copiar la versión actualizada de `frontend/js/script.js` desde GitHub al servidor WEB, recargar la página principal con Ctrl+F5 y comprobar que aparecen los tres cursos devueltos por la API.
 - **Estado:** integración JavaScript preparada y verificada estáticamente en GitHub; despliegue de esta versión y prueba visual pendientes.
+
+## 54. Integración completa de cursos comprobada en navegador
+
+### 2026-12-17 — Prueba visual de extremo a extremo
+
+- El usuario confirma que, tras trasladar al servidor WEB la versión actualizada de `frontend/index.php` y `frontend/js/script.js`, recargar la página principal y forzar la actualización con Ctrl+F5, aparecen correctamente los tres cursos.
+- **Resultado:** queda comprobada desde el navegador la integración completa del catálogo: frontend → petición `fetch('/api.php?accion=cursos')` → API PHP → controlador/repositorio → PDO/MySQL → respuesta JSON → generación y presentación de las tarjetas.
+- Los tres cursos visibles son los mismos tres registros que ya había devuelto la prueba HTTP del endpoint.
+- Esta comprobación confirma el funcionamiento normal con cursos disponibles. No implica que se hayan probado visualmente el estado vacío, los errores de red/API ni otros navegadores o dispositivos.
+- No se modifica la base de datos ni se alteran registros.
+- **Estado:** endpoint de cursos probado mediante GET y rechazo de POST; integración frontend/API/BD desplegada y comprobada visualmente en navegador.
+- **Siguiente paso:** continuar con la siguiente funcionalidad del proyecto, manteniendo pendiente la documentación de cierre semanal y las pruebas adicionales de estados de error/vacío.
+
